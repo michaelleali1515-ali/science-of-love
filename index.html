@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" data-pal="gold">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Science of Love</title>
+<meta name="theme-color" content="#2b1d0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Science of Love">
+<meta name="description" content="The Science of Love by Michael: an illustrated companion to The Center of the Cross. Read, listen, watch, reflect and share.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Lato:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  contemplative and warm: a small illustrated book about love, faith and the body
+   IDEA   a clothbound companion booklet; the room around the page takes the light of each chapter
+   PICTURE golden light at the heart of every scene, the cross of two beams, honest scientific drawings
+   COLOUR gold (love, God), night blue (the unseen, prayer), amber (people, differences), green (growth, reference)
+   TYPE   Cormorant Garamond for titles and Scripture, Literata for reading, Lato for controls
+   LAYOUT one page centred in the room, bar on top, five tabs below; evidence labels mark every scientific claim */
+:root{color-scheme:light dark;--paper:light-dark(#fdfbf7,#1d1b18);--ink:light-dark(#241f19,#ebe4d6);--mute:light-dark(#6f6557,#a99f8f);--line:light-dark(#e6dfd2,#36322c);--card:light-dark(#fff,#262320);--room:light-dark(#5f8450,#15241a);--on:light-dark(#f6faf1,#eef4e8);--pa:#4f7d3f;--fs:16.5px;--serif:"Cormorant Garamond",Georgia,serif;--read:Literata,Georgia,serif;--ui:Lato,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-pal=gold]{--room:light-dark(#d5a645,#33250c);--on:light-dark(#2b1d05,#f7e9c8)}
+:root[data-pal=blue]{--room:light-dark(#2f4d70,#0f1a29);--on:light-dark(#f1f5fb,#e5edf7)}
+:root[data-pal=green]{--room:light-dark(#5f8450,#15241a);--on:light-dark(#f6faf1,#eef4e8)}
+:root[data-pal=amber]{--room:light-dark(#a95f36,#2c170d);--on:light-dark(#fff4ec,#fbe9dc)}
+[data-pa=gold]{--pa:light-dark(#a8761a,#e2b458)}
+[data-pa=blue]{--pa:light-dark(#36628f,#8db6e0)}
+[data-pa=green]{--pa:light-dark(#4b7a3b,#9cc685)}
+[data-pa=amber]{--pa:light-dark(#b0592b,#eb9c6c)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--room);color:var(--on);font:16px/1.5 var(--ui);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;transition:background-color .9s ease;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:10px}
+button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{display:flex;align-items:center;gap:4px;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));transition:opacity .3s}
+.top .ib{width:44px;height:44px;display:grid;place-items:center}
+.top .ib[aria-pressed=true] svg{fill:currentColor}
+.ttl{flex:1;text-align:center;overflow:hidden}
+.ttl b{display:block;font:600 15px/1.2 var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{font:500 12.5px var(--ui);opacity:.8}
+.prog{height:2px;background:color-mix(in srgb,var(--on) 25%,transparent);margin:4px auto 0;max-width:180px;border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--on);width:0;transition:width .4s}
+.aa{font:600 19px var(--serif)}
+main{position:relative;overflow:hidden;grid-row:2}
+.top{grid-row:1}
+.tabs{grid-row:3}
+.view{position:absolute;inset:0}
+.view[hidden]{display:none!important}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:2px max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));transition:opacity .3s}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 5px;font:600 12px var(--ui);opacity:.72;min-height:52px}
+.tabs button[aria-current=page]{opacity:1}
+.tabs button[aria-current=page] svg{stroke-width:2.2}
+body.immerse .top,body.immerse .tabs{opacity:0;pointer-events:none}
+/* book */
+#stage{position:absolute;inset:0;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+#book{position:relative;perspective:2200px;--p:0;--x:0px;--s:0}
+#book::before{content:"";position:absolute;inset:3px -5px -3px 3px;background:var(--paper);border-radius:3px 7px 7px 3px;box-shadow:2px 0 0 var(--line),4px 0 0 var(--paper),5px 0 0 var(--line),0 18px 40px -12px rgba(0,0,0,.45)}
+#under,#leaf{position:absolute;inset:0}
+#under::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent var(--x),rgba(0,0,0,calc(.28*var(--s))) var(--x),transparent calc(var(--x) + 60px))}
+#leaf{transform-origin:left center;transform-style:preserve-3d;visibility:hidden;will-change:transform}
+#leaf .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#leaf .bk{transform:rotateY(180deg);background:linear-gradient(90deg,var(--paper),color-mix(in srgb,var(--paper) 88%,#000));border-radius:6px 2px 2px 6px}
+#leaf .fr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(0,0,0,calc(.32*var(--p))),transparent 45%),linear-gradient(90deg,rgba(255,255,255,calc(.25*var(--s))),transparent 30%);border-radius:inherit}
+.pg{position:absolute;inset:0;background:var(--paper);color:var(--ink);overflow:hidden;border-radius:2px 6px 6px 2px;display:flex;flex-direction:column}
+.pg::before{content:"";position:absolute;inset:0 auto 0 0;width:18px;background:linear-gradient(90deg,rgba(0,0,0,.09),transparent);pointer-events:none;z-index:2}
+.txt{padding:clamp(22px,7%,48px) clamp(20px,8%,54px) clamp(12px,3.5%,26px)}
+.flow{flex:1;overflow:hidden;font:400 var(--fs)/1.62 var(--read);hyphens:auto;-webkit-hyphens:auto}
+.flow p{margin:0;text-indent:1.35em;text-align:justify}
+.flow p.first,.flow p.ctd,.flow p.q,.flow p.v,.flow p.cite,.flow p.fin,.flow p.lt,.ch-h+p{text-indent:0}
+.flow p.brk{text-align-last:justify}
+#book.narrow .flow p{text-align:left}
+#book.narrow .flow p.brk{text-align-last:auto}
+body.notop .top{display:none}
+body.notop .hero{padding-top:max(22px,env(safe-area-inset-top))}
+body.notop #v-watch{padding-top:env(safe-area-inset-top)}
+.flow p.first::first-letter{font:600 3.25em/.82 var(--serif);float:left;margin:.06em .08em 0 0;color:var(--pa)}
+.flow p.q{font:italic 500 1.2em/1.35 var(--serif);text-align:center;margin:.75em .4em;color:var(--ink)}
+.flow p.v{font:italic 500 1.15em/1.4 var(--serif);text-align:center;margin:.8em .6em .2em}
+.flow p.cite{text-align:center;font:600 .8em var(--ui);color:var(--mute);margin-bottom:.8em}
+.flow p.lt{font:italic 600 1.18em/1.38 var(--serif);text-align:center;margin:.9em .2em;color:var(--pa)}
+.flow p.fin{font:600 1.5em var(--serif);text-align:center;margin-top:1.2em;color:var(--pa)}
+.ch-h{margin:0 0 1.1em}
+.ch-h span{font:600 12.5px var(--ui);color:var(--pa)}
+.ch-h h2{font:600 1.85em/1.05 var(--serif);margin:.15em 0 0;text-wrap:balance;letter-spacing:-.01em}
+.foot{display:flex;justify-content:space-between;gap:12px;font:500 12px var(--ui);color:var(--mute);padding-top:10px}
+.foot span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.s.on{background:color-mix(in srgb,var(--pa) 24%,transparent);border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.artbox{flex:1;position:relative;overflow:hidden}
+.artbox>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{padding:clamp(14px,4.5%,30px) clamp(20px,8%,54px) clamp(14px,5%,32px)}
+.cap span{font:600 12.5px var(--ui);color:var(--pa)}
+.cap h2{font:600 clamp(26px,7.5vw,36px)/1.04 var(--serif);margin:.15em 0 .3em;text-wrap:balance;letter-spacing:-.01em}
+.cap p{font:italic 500 1.08em/1.35 var(--serif);margin:0;color:var(--mute);text-wrap:pretty}
+.cover .cap h2{font-size:clamp(34px,10vw,50px)}
+.cover .cap p{font-style:normal;font:500 14px/1.45 var(--ui)}
+.hint{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:600 13px var(--ui);color:var(--pa)}
+.endbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:600 14.5px var(--ui);background:var(--pa);color:#fff}
+.btn.ghost{background:transparent;color:var(--pa);box-shadow:inset 0 0 0 1.5px var(--pa)}
+#measure{position:absolute;left:-9999px;top:0;visibility:hidden}
+/* listen bar */
+#lbar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(560px,calc(100% - 20px));display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;background:var(--card);color:var(--ink);border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);z-index:5}
+#lbar[hidden]{display:none}
+#lbar .pl{width:44px;height:44px;border-radius:50%;background:var(--pa);color:#fff;display:grid;place-items:center;flex:none}
+#lbar .pl svg{fill:currentColor;stroke:none}
+#lbar .lt{flex:1;overflow:hidden;font:600 13.5px/1.25 var(--ui)}
+#lbar .lt small{display:block;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lbar select{font:600 14px var(--ui);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;height:36px;padding:0 6px;max-width:92px}
+#lbar .x{width:40px;height:40px;display:grid;place-items:center;flex:none}
+/* watch */
+#v-watch{background:#07090c;color:#f3ede2;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.screen{position:relative;overflow:hidden;margin:auto;width:min(100%,calc((100svh - 220px)*.8),720px);aspect-ratio:4/5;border-radius:4px}
+.layer{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.layer.on{opacity:1}
+.cam{position:absolute;inset:-2%;animation:kb 11s ease-out forwards}
+.cam.k1{animation-name:kb1}.cam.k2{animation-name:kb2}
+.cam canvas{width:100%;height:100%;display:block}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.16) translate(-1%,1.5%)}}
+@keyframes kb1{from{transform:scale(1.18) translate(2%,0)}to{transform:scale(1.04)}}
+@keyframes kb2{from{transform:scale(1.05) translate(0,3%)}to{transform:scale(1.15) translate(1%,-1%)}}
+.wcap{position:absolute;left:0;right:0;bottom:0;padding:80px 7% 7%;background:linear-gradient(transparent,rgba(5,7,10,.85) 60%)}
+.wcap span{font:600 12.5px var(--ui);opacity:.8;animation:up 1s .4s both}
+.wcap h3{font:600 clamp(26px,6vw,38px)/1.05 var(--serif);margin:.15em 0 .3em;animation:up 1.1s .8s both}
+.wcap p{font:italic 500 clamp(17px,3.6vw,21px)/1.35 var(--serif);margin:0;max-width:34em;animation:up 1.2s 1.8s both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.bars{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.wctl{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px 12px;flex-wrap:wrap}
+.wctl .ib{width:48px;height:48px;display:grid;place-items:center;border-radius:50%}
+.wctl .big{background:#f3ede2;color:#07090c;width:56px;height:56px}
+.wctl .big svg{fill:currentColor;stroke:none}
+.dots{display:flex;gap:2px;justify-content:center;width:100%;flex-wrap:wrap}
+.dots button{width:19px;height:22px;display:grid;place-items:center;border-radius:50%}
+.dots button i{width:7px;height:7px;border-radius:50%;background:#f3ede2;opacity:.3;transition:.3s}
+.dots button[aria-current=true] i{opacity:1;transform:scale(1.35)}
+.tog{font:600 13.5px var(--ui);display:inline-flex;align-items:center;gap:6px;padding:0 14px;height:40px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(243,237,226,.35)}
+.tog[aria-pressed=true]{background:#f3ede2;color:#07090c}
+/* reading lists (reflect + saved) */
+.sheetview{overflow-y:auto;background:var(--paper);color:var(--ink);-webkit-overflow-scrolling:touch}
+.hero{background:var(--room);color:var(--on);padding:22px max(5vw,16px) 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;transition:background-color .9s}
+.hero h1{font:600 clamp(34px,8vw,48px)/1.02 var(--serif);margin:0 0 6px;letter-spacing:-.015em}
+.hero p{margin:0;max-width:34em;font-size:15.5px;opacity:.92}
+.hero .thumb{width:112px;height:124px;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px -10px rgba(0,0,0,.5)}
+.hero .thumb canvas{width:100%;height:100%;display:block}
+.wrap{max-width:760px;margin:0 auto;padding:22px max(5vw,16px) 40px}
+.wrap h2{font:600 26px/1.1 var(--serif);margin:26px 0 12px}
+.qc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;margin:0 0 12px}
+.qc label{display:block;font:500 19px/1.32 var(--serif);margin-bottom:10px;text-wrap:pretty}
+.qc textarea{width:100%;min-height:84px;resize:vertical;font:16px/1.5 var(--read);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qc .meta{display:flex;justify-content:space-between;font:500 12.5px var(--ui);color:var(--mute);margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.lst blockquote{margin:0;font:italic 500 19px/1.35 var(--serif)}
+.lst .sub{font:600 12.5px var(--ui);color:var(--pa);display:block;margin-top:4px}
+.lst .acts{display:flex;gap:2px}
+.lst .acts button{width:40px;height:40px;display:grid;place-items:center;color:var(--mute)}
+.lst a.go{color:inherit;text-decoration:none;font:500 16px/1.4 var(--read)}
+.empty{color:var(--mute);font-size:15px;padding:8px 0}
+.cont{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.cont .thumb{width:62px;height:70px;border-radius:6px;overflow:hidden}
+.cont .thumb canvas{width:100%;height:100%;display:block}
+.cont b{font:600 20px/1.15 var(--serif);display:block}
+.cont small{color:var(--mute);font-size:13px}
+/* sheets */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20;animation:fade .2s}
+.ov[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.panel{background:var(--paper);color:var(--ink);width:min(560px,100%);max-height:88%;overflow-y:auto;border-radius:18px 18px 0 0;padding:8px 18px max(18px,env(safe-area-inset-bottom));animation:rise .25s ease-out}
+@keyframes rise{from{transform:translateY(30px)}}
+@media(min-width:700px){.ov{align-items:center}.panel{border-radius:18px}}
+.ph{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-8px;background:var(--paper);padding:8px 0;z-index:1}
+.ph h3{font:600 24px var(--serif);margin:0}
+.ph button{width:44px;height:44px;display:grid;place-items:center}
+.toc button{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:11px 4px;border-radius:8px;border-bottom:1px solid var(--line)}
+.toc button[aria-current=true]{background:color-mix(in srgb,var(--pa) 12%,transparent)}
+.toc i{width:12px;height:12px;border-radius:50%;background:var(--pa)}
+.toc b{font:500 18px/1.2 var(--serif)}
+.toc small{color:var(--mute);font:500 12.5px var(--ui)}
+.set{padding:10px 0 14px;border-bottom:1px solid var(--line)}
+.set>b{display:block;font:600 14px var(--ui);margin-bottom:8px}
+.seg{display:flex;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:999px;padding:3px}
+.seg button{flex:1;height:40px;border-radius:999px;font:600 14px var(--ui)}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.set p{margin:6px 0 0;font-size:13.5px;color:var(--mute)}
+.pick{display:grid;gap:8px;margin:6px 0 12px}
+.pick button{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font:500 15.5px/1.45 var(--read)}
+.pick button[aria-pressed=true]{border-color:var(--pa);box-shadow:inset 0 0 0 1.5px var(--pa);background:color-mix(in srgb,var(--pa) 8%,transparent)}
+#card{width:100%;border-radius:12px;display:block;margin:4px 0 8px;background:var(--line);aspect-ratio:4/5;object-fit:cover}
+.note{font-size:13px;color:var(--mute);margin:0 0 12px}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);font:600 14px var(--ui);padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30;white-space:nowrap}
+#toast.on{opacity:1}
+/* scene motion */
+.rn{animation:rn .55s linear infinite}
+@keyframes rn{to{transform:translateY(48px)}}
+.mt{animation:mt 7s ease-in-out infinite}
+@keyframes mt{0%{transform:translate(0,0);opacity:0}30%{opacity:.95}100%{transform:translate(7px,-44px);opacity:0}}
+.hb{animation:hb 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes hb{50%{opacity:.62;transform:scale(.86)}}
+.ry{animation:ry 10s ease-in-out infinite alternate}
+@keyframes ry{to{transform:rotate(3deg)}}
+.stm{animation:stm 4s ease-in-out infinite}
+@keyframes stm{0%{opacity:0;transform:translateY(4px)}50%{opacity:.7}100%{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){.hero .thumb{width:84px;height:94px}}
+.wcap p.sub{font-style:normal;max-height:6.5em;overflow:hidden}
+.cover .cap .by{font-family:Lato,system-ui,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a6a52;margin:.2em 0 .7em}
+.cover .resume{display:block;width:100%;margin:.9em 0 .5em;padding:.75em 1em;border:0;border-radius:12px;background:#a8761a;color:#fff;font:600 15px Lato,system-ui,sans-serif;text-align:left;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.cover .resume small{display:block;font-weight:400;font-size:12.5px;opacity:.9;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* science of love additions */
+.flow p.sh{font:600 1.18em/1.2 var(--serif);text-indent:0;text-align:left;margin:1em 0 .45em;color:var(--pa)}
+.flow p.ev{text-indent:0;text-align:left;margin:.7em 0;padding:.15em 0 .2em .8em;border-left:3px solid var(--evc);font-size:.94em;line-height:1.55}
+.flow p.ev:not(.ctd)::before{content:var(--evl);display:block;font:700 10.5px/1.6 var(--ui);letter-spacing:.02em;color:var(--evc)}
+.flow p.ev-e{--evc:light-dark(#2f7a55,#7fc9a0);--evl:"Established science"}
+.flow p.ev-m{--evc:light-dark(#2f63a3,#8db6e8);--evl:"Emerging research"}
+.flow p.ev-h{--evc:light-dark(#a3502b,#f0a37a);--evl:"Open hypothesis"}
+.flow p.ev-t{--evc:light-dark(#9a6f12,#e8c063);--evl:"Theological interpretation"}
+.ch-h span.bm{color:var(--mute)}
+.rgrp{font:600 13px var(--ui);color:var(--pa);margin:22px 0 8px}
+.rgrp b{display:block;font:600 22px/1.15 var(--serif);color:var(--ink);margin-top:2px}
+.cover .edpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 2px}.cover .edsw{text-align:left;padding:8px 10px;min-height:44px;border-radius:10px;border:1.5px solid color-mix(in srgb,#a8761a 45%,transparent);color:var(--mute);background:transparent;font:500 11.5px/1.3 Lato,system-ui,sans-serif;cursor:pointer}.cover .edsw b{display:block;font:700 13px/1.2 Lato,system-ui,sans-serif;color:var(--ink)}.cover .edsw[aria-pressed=true]{border-color:#a8761a;background:color-mix(in srgb,#a8761a 12%,transparent)}.cover .edsw[aria-pressed=true] b{color:#8a5a10}
+.help .lead{color:var(--mute);margin:0 0 6px}.help h4{font:600 19px/1.2 var(--serif);margin:18px 0 6px;color:var(--pa)}.help p,.help li{font-size:15px;line-height:1.5}.help p{margin:0 0 8px}.help ul,.help ol{margin:0 0 8px;padding-left:20px}.help li{margin:0 0 5px}.cover .helpl{display:block;margin:6px 0 0;padding:0;border:0;background:none;color:#8a5a10;font:600 13px Lato,system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:32px}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <button class="ib" id="bToc" aria-label="Contents"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <div class="ttl"><b id="tTitle">The Science of Love</b><div class="prog"><i id="tProg"></i></div></div>
+  <button class="ib" id="bShare" aria-label="Share a passage"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg></button>
+  <button class="ib" id="bMark" aria-label="Bookmark this page" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+  <button class="ib" id="bHelp" aria-label="How to use this app"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.1-2.4 3.6M12 17.2v.1"/></svg></button>
+  <button class="ib aa" id="bSet" aria-label="Reading settings">Aa</button>
+</header>
+
+<main>
+  <section class="view" id="v-read" aria-label="Read">
+    <div id="stage">
+      <div id="book" aria-live="polite">
+        <div id="under"></div>
+        <div id="leaf"><div class="fc fr"></div><div class="fc bk"></div></div>
+      </div>
+    </div>
+    <div id="lbar" hidden>
+      <button class="pl" id="lPlay" aria-label="Pause narration"></button>
+      <div class="lt">Listening<small id="lNow">Narrated storytelling</small></div>
+      <select id="lRate" aria-label="Narration speed"><option value=".85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select>
+      <select id="lVoice" aria-label="Voice"></select>
+      <button class="x" id="lClose" aria-label="Stop narration"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="measure"></div>
+  </section>
+
+  <section class="view" id="v-watch" hidden aria-label="Watch">
+    <div style="display:grid;place-items:center;padding:12px 12px 0;min-height:0">
+      <div class="screen" id="screen"><div class="layer"></div><div class="layer"></div><div class="bars"></div></div>
+    </div>
+    <div class="wctl">
+      <div class="dots" id="wDots"></div>
+      <button class="ib" id="wPrev" aria-label="Previous scene"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="ib big" id="wPlay" aria-label="Pause"></button>
+      <button class="ib" id="wNext" aria-label="Next scene"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="tog" id="wNarr" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M4 15v-3a8 8 0 0116 0v3M4 15h3v5H4zM17 15h3v5h-3z"/></svg>Narrate</button>
+    </div>
+  </section>
+
+  <section class="view sheetview" id="v-reflect" hidden aria-label="Reflect">
+    <div class="hero" data-pa="green">
+      <div><h1>Reflect</h1><p>Two private questions for each chapter. What you write stays in this browser on this device; nobody else can see it.</p></div>
+      <div class="thumb" id="rThumb"></div>
+    </div>
+    <div class="wrap" data-pa="green">
+      <div id="rq1"></div>
+      <div id="rq2" hidden></div>
+      <div class="row" style="margin-top:18px">
+        <button class="btn" id="rCopy"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>Copy my reflections</button>
+        <button class="btn ghost" id="rClear">Clear all</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view sheetview" id="v-saved" hidden aria-label="Saved">
+    <div class="hero" data-pa="gold">
+      <div><h1>Saved</h1><p>Your place in the book, the pages you marked, and the passages that meant something to you.</p></div>
+    </div>
+    <div class="wrap" data-pa="gold">
+      <h2>Continue reading</h2>
+      <div id="sCont"></div>
+      <h2>Bookmarks</h2>
+      <ul class="lst" id="sMarks"></ul>
+      <h2>Meaningful moments</h2>
+      <ul class="lst" id="sMoments"></ul>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <button data-go="read" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8v13.5c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8zM12 6.3v13.5"/></svg>Read</button>
+  <button data-go="listen"><svg class="i" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0116 0v3M4 15h3v5H4zM17 15h3v5h-3z"/></svg>Listen</button>
+  <button data-go="watch"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg>Watch</button>
+  <button data-go="reflect"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0112 7.4a4.1 4.1 0 017.5 2.4C19.5 15.4 12 20 12 20z"/></svg>Reflect</button>
+  <button data-go="saved"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>Saved</button>
+</nav>
+
+<div class="ov" id="oToc" hidden><div class="panel" role="dialog" aria-label="Contents"><div class="ph"><h3>Contents</h3><button data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="toc" id="tocList"></div></div></div>
+
+<div class="ov" id="oSet" hidden><div class="panel" role="dialog" aria-label="Reading settings"><div class="ph"><h3>Reading</h3><button data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="set"><b>Edition</b><div class="seg" id="sEd"><button data-v="ill">Illustrated</button><button data-v="orig">Full, text only</button><button data-v="short">Condensed</button></div><p>Full Edition: explore the deeper understanding. Condensed Edition: discover the essential message in about fifteen minutes. Full, text only is the complete booklet without illustrations.</p></div>
+  <div class="set"><b>Text size</b><div class="seg" id="sFs"><button data-v="15" style="font-size:13px">A</button><button data-v="16.5" style="font-size:15px">A</button><button data-v="18.5" style="font-size:17px">A</button><button data-v="21" style="font-size:20px">A</button></div></div>
+  <div class="set"><b>Page-turn sound</b><div class="seg" id="sSnd"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+  <div class="set" style="border:0"><b>Help</b><p>How to use every feature, and how to put the booklet on your phone's home screen.</p><button class="btn ghost" data-help style="margin-top:8px">How to use this app</button></div>
+</div></div>
+
+<div class="ov" id="oShare" hidden><div class="panel" role="dialog" aria-label="Share a passage"><div class="ph"><h3>Share a passage</h3><button data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="shPick" class="pick"></div>
+  <img id="card" alt="Illustrated quote card for the chosen passage">
+  <p class="note">Press and hold the image to save it, then post it anywhere. Or copy the words.</p>
+  <div class="row"><button class="btn" id="shCopy">Copy text</button><button class="btn ghost" id="shSave">Save to moments</button></div>
+</div></div>
+
+<div class="ov" id="oAsk" hidden><div class="panel" role="dialog" aria-label="Confirm"><div class="ph"><h3 id="askT">Are you sure?</h3><button data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p id="askP" style="margin:0 0 16px"></p><div class="row"><button class="btn" id="askY">Yes, clear</button><button class="btn ghost" data-close>Keep</button></div></div></div>
+
+<div class="ov" id="oHelp" hidden><div class="panel help" role="dialog" aria-label="How to use this app"><div class="ph"><h3>How to use this app</h3><button data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p class="lead">Everything you need to read, listen, reflect and keep this booklet on your phone.</p>
+<h4>Choose your edition</h4>
+<p>On the cover, pick <b>Full Edition</b> to explore the deeper understanding, or <b>Condensed Edition</b> to discover the essential message in about fifteen minutes. You can switch any time on the cover or under <b>Aa</b>.</p>
+<h4>Read</h4>
+<ul><li>Swipe the page left to turn forward and right to go back, like a real book. You can also tap the right or left edge of the page.</li><li>Tap the middle of the page to hide the bars for distraction-free reading. Tap again to bring them back.</li><li>The menu icon at top left opens the <b>Contents</b>, so you can jump to any chapter.</li><li>The app remembers your place. Next time, tap <b>Continue where you left off</b> on the cover.</li></ul>
+<h4>Listen</h4>
+<p>Tap <b>Listen</b> to hear the booklet read aloud. Each sentence is highlighted as it is read, and pages turn by themselves. Use the bar at the bottom to pause, change the speed (0.85× to 1.3×) or choose another voice. The voices come from your phone, so they vary by device.</p>
+<h4>Watch</h4>
+<p>Tap <b>Watch</b> for a short animated scene for every chapter. Use the arrows or dots to move between chapters, and turn on <b>Narrate</b> to hear each chapter while you watch.</p>
+<h4>Reflect</h4>
+<p>Tap <b>Reflect</b> for two private questions per chapter. Type your thoughts in the boxes. They are saved only on your device; nobody else can see them. <b>Copy my reflections</b> lets you paste them into notes or a journal.</p>
+<h4>Bookmarks, sharing and Saved</h4>
+<ul><li>Tap the <b>ribbon</b> at the top to bookmark the page you are on.</li><li>Tap the <b>share</b> arrow to make an illustrated quote card from a passage. Press and hold the image to save it, then post it anywhere, or tap <b>Copy text</b>. <b>Save to moments</b> keeps the passage for later.</li><li>Tap <b>Saved</b> to find your place, bookmarks and saved moments.</li></ul>
+<h4>Reading settings</h4>
+<p>Tap <b>Aa</b> to choose the edition, change the text size (four sizes), and turn the page-turn sound on or off. The booklet follows your phone's light or dark mode.</p>
+<h4>Labels in the text</h4>
+<p>Scientific statements are marked <b>Established science</b>, <b>Emerging research</b>, <b>Open hypothesis</b> or <b>Theological interpretation</b>, so you always know how strong the evidence is. Images marked "Conceptual image" illustrate ideas, not proven mechanisms.</p>
+<h4>Put it on your phone's home screen</h4>
+<p><b>iPhone or iPad (Safari):</b></p>
+<ol><li>Open the booklet's link in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then tap <b>Add</b>.</li></ol>
+<p><b>Android (Chrome):</b></p>
+<ol><li>Open the booklet's link in <b>Chrome</b>.</li><li>Tap the <b>three dots</b> menu at the top right.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>, then confirm.</li></ol>
+<p>An icon then appears on your home screen, and the booklet opens with one tap. Your place, bookmarks and reflections stay on that phone. If you use a different phone or browser, they start fresh there.</p>
+<button class="btn" data-close style="margin-top:14px">Start reading</button>
+</div></div>
+
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- book data (built from manuscript.txt) ---------- */
+const FULL = [{"t": "Before You Begin", "n": null, "kind": "front", "p": ["This is a small book about a large question: why are we here? It brings together the teachings of Yeshua, the purpose of human life, the power of prayer and what modern science has learned about the human body and mind.", "Faith and science are not rivals in these pages. Science, as I understand it, is humanity slowly discovering the mechanisms the Creator already put in place. But honesty matters to faith, so every scientific statement in this booklet carries a label that tells you how strong the evidence is.", "Findings replicated by independent laboratories over many years and accepted in mainstream textbooks.", "Real findings published in peer-reviewed journals that are still being tested, refined or debated.", "Ideas worth exploring, with evidence that is weak, mixed or not yet independently replicated.", "What Scripture and faith say these things mean. This rests on a relationship with Yeshua, not on a measurement, and it answers a different question than science does.", "Science can describe how love changes a person. Only God can tell us why love was placed at the center of everything.", "Scripture quotations are taken from The Holy Bible, New International Version® NIV® Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc. Used with permission. All rights reserved worldwide. Quotations keep the NIV wording exactly, including the name Jesus; elsewhere I use his Hebrew name, Yeshua."], "c": ["", "", "ev ev-e", "ev ev-m", "ev ev-h", "ev ev-t", "", ""]}, {"t": "Why Are We Here?", "n": 1, "kind": "ch", "p": ["Every person enters this world through a moment that will never happen again. A particular mother, a particular place, a particular year, a particular set of joys and wounds waiting to be discovered. No one chooses the doorway they come through. We simply arrive, and almost as soon as we can speak, we begin to ask.", "Why am I here? What is all of this for?", "Children ask it with wonder. Teenagers ask it with frustration. Adults often stop asking out loud, but the question never really leaves. It returns in hospital rooms and at gravesides, in the quiet after an argument, in the middle of the night when the house is still and the mind is not.", "We come into this life marked in two ways. We carry a mind of wonder that reaches toward meaning, beauty and truth. And we carry a body of constant wants: food, comfort, safety, approval, more. Much of human life is lived in the tension between those two. The wants are loud and immediate. The wonder is quiet and patient. Yet it is the wonder that keeps asking why.", "He has made everything beautiful in its time. He has also set eternity in the human heart; yet no one can fathom what God has done from beginning to end.", "— Ecclesiastes 3:11 (NIV)", "Eternity in the human heart. That is the ache behind the question. We are temporary creatures with a sense of forever built into us. We measure our days in hours and years, yet something inside us knows that our lives are meant to count for more than the time we spend here.", "People have answered the question in many ways. Some say we are here to be happy. Some say we are here to succeed, to build, to leave a legacy. Some say we are here by accident and the question has no answer at all. Each of these answers holds a piece of something real, but none of them can carry the weight of a whole life. Happiness fades. Success is forgotten. Accident explains nothing about why we long for meaning in the first place.", "Every life is different. Some people are born into comfort and some into struggle. Some are surrounded by love from the first day, while others spend years searching for it. Our families, our cultures, our bodies and our circumstances are extraordinarily different. If there is one purpose that runs through every human life, it must be something that every person can pursue, whatever doorway they came through.", "If there is a purpose for every human life, it must be one that every person can pursue.", "That is exactly what Yeshua offered. When he was asked what mattered most, he did not point to wealth, knowledge, status or achievement. He pointed to something every human heart can learn, whether rich or poor, young or old, strong or weak.", "I have come that they may have life, and have it to the full.", "— John 10:10 (NIV)", "This booklet is an invitation to follow that answer all the way through. We will look at what Yeshua taught, at how we were made, at what science has discovered about the body, the heart and the brain, and at what all of it might reveal about why we are here and where we are going.", "The question of why we are here has an answer. Yeshua gave it plainly, in two sentences. The rest of this booklet is about how deep those two sentences go."], "c": ["first", "", "", "", "v", "cite", "", "", "", "lt", "", "v", "cite", "", ""]}, {"t": "The Two Greatest Commandments", "n": 2, "kind": "ch", "p": ["One day a teacher of the law came to Yeshua with a question meant to test him. There were hundreds of commandments in the Jewish law, and scholars argued constantly about which mattered most. Which one, the man asked, is the greatest?", "Yeshua's answer has echoed for two thousand years.", "Jesus replied: “‘Love the Lord your God with all your heart and with all your soul and with all your mind.’ This is the first and greatest commandment. And the second is like it: ‘Love your neighbor as yourself.’ All the Law and the Prophets hang on these two commandments.”", "— Matthew 22:37–40 (NIV)", "Notice the word hang. Everything else depends on these two. Every rule about worship, honesty, justice, family and mercy hangs from love the way a door hangs from its hinges. Take love away and the whole structure falls. Keep love at the center and every other commandment finds its purpose.", "The shape of the answer", "There is a shape hidden in this answer, and it is the shape of the cross.", "The first commandment runs vertically. It reaches upward from the human heart toward God with everything we are: heart, soul and mind. The second commandment runs horizontally. It reaches outward from the human heart toward every other person, near and far, friend and stranger.", "Vertical and horizontal. Up and out. Where the two beams meet is the human heart, and at the center of that meeting stands Yeshua himself. On the cross he showed both directions of love at once, surrendered to the Father above and stretching out his arms for the world.", "The cross is the shape of the two commandments: love rising to God, and love reaching out to others.", "The two beams cannot be separated. A person who claims to love God while hating others has broken the cross in half. A person who tries to love others with no connection to God soon runs dry. The two directions of love need each other, and they meet in the same place.", "A new command I give you: Love one another. As I have loved you, so you must love one another. By this everyone will know that you are my disciples, if you love one another.", "— John 13:34–35 (NIV)", "Love is the fruit, not the price", "There is one thing that must be said clearly before we go any further. Learning to love is not how we earn our way into Heaven.", "For it is by grace you have been saved, through faith—and this is not from yourselves, it is the gift of God—not by works, so that no one can boast.", "— Ephesians 2:8–9 (NIV)", "Salvation is received through a genuine relationship of faith with Yeshua. Heaven cannot be bought by amounts or measured by deeds. Yeshua reads the heart. Learning to love is what happens to a person who has been loved by God and has said yes to that love. It is the fruit of the relationship, not the price of admission.", "We love because he first loved us.", "— 1 John 4:19 (NIV)", "So when this booklet speaks about learning to love, about practicing forgiveness or growing in compassion, it is describing what grows in a heart that has already been received by God. We are not climbing toward his love. We are learning to live inside it.", "A first glimpse", "Yeshua also taught that love reaches even to enemies, and that forgiveness frees the one who forgives. Long after he said it, scientists began to measure what happens inside a person who holds on to resentment and what happens when they let it go.", "In a well-known 2001 study, psychologist Charlotte Witvliet asked people to recall someone who had hurt them. When they rehearsed the grudge, their heart rate, blood pressure and muscle tension rose. When they imagined forgiving, those stress responses eased. Later reviews of dozens of forgiveness programs found that learning to forgive reduces depression and anxiety.", "The body, it seems, was built to carry love more easily than hatred. That raises a deeper question. If love is the foundation of everything, how deeply was it written into the way we were made?"], "c": ["first", "", "v", "cite", "", "sh", "", "", "", "lt", "", "v", "cite", "sh", "", "v", "cite", "", "v", "cite", "", "sh", "", "ev ev-e", ""]}, {"t": "The Creator and His Design", "n": 3, "kind": "ch", "p": ["In the beginning was the Word, and the Word was with God, and the Word was God. He was with God in the beginning. Through him all things were made; without him nothing was made that has been made.", "— John 1:1–3 (NIV)", "John begins his account of Yeshua not in Bethlehem but before time itself. The Word was there in the beginning. Through him everything came to be: light and matter, stars and seas, cells and souls. Nothing that exists stands outside of his making.", "If that is true, then creation is not random noise. It is speech. It carries the intention of the one who made it.", "For you created my inmost being; you knit me together in my mother's womb. I praise you because I am fearfully and wonderfully made; your works are wonderful, I know that full well.", "— Psalm 139:13–14 (NIV)", "Science as discovery", "Science is one of the ways human beings listen to that speech. A telescope does not create galaxies. It reveals what was already there. A microscope does not invent the cell. It lets us finally see what God had been doing all along.", "Within the framework of this booklet, science is humanity's progressive discovery of the mechanisms the Creator already established. Scientists do not need to share this belief for their findings to be true, and believers do not need science to prove God. Faith rests on Yeshua. But when science uncovers the order and beauty of creation, faith can recognize the signature of its Author.", "For since the creation of the world God's invisible qualities—his eternal power and divine nature—have been clearly seen, being understood from what has been made.", "— Romans 1:20 (NIV)", "A creation that keeps creating", "God's creation is not a machine that he built once and must keep repairing. It is perfect and continuous. He does not go backward to correct his work, because that would contradict his nature. Instead, creation was made to keep unfolding: seeds becoming trees, children becoming adults, wounds becoming wisdom.", "The human body is a striking example. Every day it replaces billions of cells. Bones remodel themselves. Wounds close. The brain rewires itself with every new thing we learn. We were not made finished. We were made to grow.", "He is before all things, and in him all things hold together.", "— Colossians 1:17 (NIV)", "That growth is not only physical. Our circumstances, our families and our struggles become the soil in which the spirit is shaped. The doorway we came through, the particular conditions of our birth, were not mistakes in God's design. They are the starting point of a growth he intended from the beginning.", "We were not made finished. We were made to grow.", "If creation carries the intent of the Creator, then the teachings of Yeshua should fit the design. The instructions should match the instrument. And if Yeshua is the Word through whom all things were made, he would have known how human beings work long before anyone could measure it.", "Did he? That is where we turn next."], "c": ["v", "cite", "first", "", "v", "cite", "sh", "", "ev ev-t", "v", "cite", "sh", "", "", "v", "cite", "", "lt", "", ""]}, {"t": "Teachings Before Discovery", "n": 4, "kind": "ch", "p": ["Yeshua taught in a world without microscopes, brain scanners or heart monitors. No one in first-century Galilee knew what a neuron was. No one had measured a stress hormone or recorded an electrical heartbeat. Yet many of the things he taught about the inner life of human beings are exactly what modern science has begun to measure.", "This does not mean Yeshua was teaching science. He was teaching people how to live and how to love. But if he is the Word through whom we were made, it is not surprising that his teaching fits the way we are built.", "Love your enemies", "But to you who are listening I say: Love your enemies, do good to those who hate you, bless those who curse you, pray for those who mistreat you.", "— Luke 6:27–28 (NIV)", "To his first listeners, this sounded impossible, and for most of us it still does. Yet consider what we now know.", "Long-term hostility and resentment are hard on the body. Studies by Janice Kiecolt-Glaser and others found that wounds heal more slowly in people under chronic stress and after hostile conflict between spouses. Sheldon Cohen found that people under prolonged stress were more likely to catch a cold when exposed to a virus. Stress, isolation and hostility weaken the body's defenses; warmth and support help protect them.", "Hatred, it turns out, is heavy. Those who carry it pay for it in their own bodies. When Yeshua told his followers to bless those who cursed them, he was not only protecting the enemy. He was setting the follower free.", "Do not worry", "Therefore do not worry about tomorrow, for tomorrow will worry about itself. Each day has enough trouble of its own.", "— Matthew 6:34 (NIV)", "Chronic worry keeps the body's stress system switched on. Over time, persistent stress is linked to poorer sleep, higher blood pressure and weaker immunity. The mind and body are not separate compartments. What we dwell on reaches our cells.", "A cheerful heart is good medicine, but a crushed spirit dries up the bones.", "— Proverbs 17:22 (NIV)", "Be merciful", "Do to others as you would have them do to you... Be merciful, just as your Father is merciful.", "— Luke 6:31, 36 (NIV)", "Compassion can be learned. In a 2013 study, Helen Weng and colleagues gave adults two weeks of compassion training. Afterward, they were more generous toward a stranger who had been treated unfairly, and their brains responded differently to images of suffering. Researchers in Germany led by Olga Klimecki found something more: feeling another person's pain without compassion increased distress, while compassion training increased warmth and positive feeling.", "That last finding is remarkable. Simply absorbing someone else's suffering wears us down. Compassion, the kind of love that moves toward the hurting person with kindness, actually strengthens us. Yeshua did not ask his followers merely to feel others' pain. He asked them to love.", "Pray", "But I tell you, love your enemies and pray for those who persecute you.", "— Matthew 5:44 (NIV)", "Prayer changes the brain of the person praying. Brain-imaging studies by Andrew Newberg of Franciscan nuns in prayer, by Uffe Schjoedt of Danish Christians praying in their own words, and by a University of Utah team of devout believers in worship all found measurable changes. Personal prayer activated the same brain regions people use when speaking with someone they trust.", "Here we should be careful. The scans show what is happening in the one who prays. They cannot show whether God is present, and they cannot show the effect of a prayer on someone far away. We will return to those questions honestly in chapter seven.", "Yeshua was not teaching science. But the One through whom we were made knew how we work.", "Two thousand years later, our instruments are catching up with his words. But what exactly is it in the body that responds to love and to hostility? To answer that, we need to look at what we are made of."], "c": ["first", "", "sh", "v", "cite", "", "ev ev-e", "", "sh", "v", "cite", "ev ev-e", "v", "cite", "sh", "v", "cite", "ev ev-e", "", "sh", "v", "cite", "ev ev-e", "", "lt", ""]}, {"t": "The Electrical Human", "n": 5, "kind": "ch", "p": ["Then the LORD God formed a man from the dust of the ground and breathed into his nostrils the breath of life, and the man became a living being.", "— Genesis 2:7 (NIV)", "Dust and breath. The first description of the human being in Scripture holds two realities together: we are made of the same elements as the earth, and we are animated by something God breathed into us. Modern science has learned a great deal about the dust. It has found something surprising there. The dust is electric.", "A body full of current", "Every living cell keeps a small electrical voltage across its outer membrane. Nerve cells send messages as waves of electrical charge. Muscles contract when electrical signals tell them to. Your heart beats because a small cluster of cells fires an electrical pulse about once every second, a wave that spreads across the heart and makes it squeeze.", "You are, in a very real sense, an electrical being. Every thought you think, every movement you make and every beat of your heart involves charged particles moving across the walls of your cells.", "Those electrical currents create fields that can be measured from outside the body. The electrocardiogram (ECG), developed by Willem Einthoven in the early 1900s, records the heart's electrical activity from the skin. The electroencephalogram (EEG), first recorded by Hans Berger in 1924, does the same for the brain.", "A body with magnetic fields", "Wherever electricity flows, magnetism follows. That is a basic law of physics, and the body is no exception.", "In 1963, researchers Gerhard Baule and Richard McFee first detected the magnetic field produced by the human heart. A few years later, David Cohen measured the much fainter magnetic field of the brain. Today, magnetocardiography and magnetoencephalography are used in hospitals and research laboratories.", "The heart produces the strongest electrical and magnetic fields in the body, far stronger than the brain's. Its magnetic field is roughly a hundred times larger than the brain's. Yet even the heart's field is about a million times weaker than the Earth's own magnetic field, and it fades quickly with distance. Measuring it requires extremely sensitive instruments, usually in shielded rooms, placed close to the chest.", "So the body really is electrical and magnetic. That is not poetry or speculation. It is textbook physiology. What science has not shown is that these fields carry thoughts, emotions or prayers from one person to another across a room or across a city. That is a different claim, and we will treat it as an open question.", "A body that knows its shape", "One of the most fascinating areas of new research comes from Michael Levin's laboratory at Tufts University. His team has shown that patterns of voltage across groups of cells help tell growing tissue what shape to become. By changing those electrical patterns, they caused flatworms to grow two heads and frog embryos to form eyes in unusual places. Electricity, it seems, helps carry the body's blueprint.", "To me this is a beautiful picture of a creation that keeps creating. The body is not assembled once and left alone. It is continuously guided, renewed and held together, down to the electrical conversation between its cells. In him, as Paul wrote, all things hold together.", "I praise you because I am fearfully and wonderfully made.", "— Psalm 139:14 (NIV)", "You are dust and breath, and the dust is electric.", "If the body is an electrical system, then something must sit at its center, setting its rhythm. That something is the heart."], "c": ["v", "cite", "first", "sh", "ev ev-e", "", "ev ev-e", "sh", "", "ev ev-e", "ev ev-e", "", "sh", "ev ev-m", "ev ev-t", "v", "cite", "lt", ""]}, {"t": "The Heart as a Transmuter", "n": 6, "kind": "ch", "p": ["Above all else, guard your heart, for everything you do flows from it.", "— Proverbs 4:23 (NIV)", "When Scripture speaks of the heart, it means more than a muscle. The heart is the center of the person: the place where desire, will, emotion and faith meet. Yet it is striking how much the physical heart turns out to be more than a pump.", "The heart talks to the brain", "We often think of the brain giving orders and the heart obeying. In fact, communication runs in both directions, and more signals travel from the heart to the brain than the other way around. They travel through the vagus nerve, through pressure sensors in the blood vessels, and through hormones the heart itself releases.", "The heart even has its own nervous system, sometimes called its little brain: a network of thousands of nerve cells woven into the heart's own tissue. In 2026, a team at Yale led by Rui Chang reported in the journal Cell that two groups of these neurons are essential, one keeping the heart steady at rest and one helping it respond to stress.", "Each heartbeat sends a signal to the brain that can shape what we perceive and feel. Research by Sarah Garfinkel and others found that people respond to fearful images differently depending on the moment in the heartbeat when the image appears. The variability between heartbeats, called heart-rate variability, tracks how well a person regulates emotion and recovers from stress.", "Some researchers, especially at the HeartMath Institute, describe a state of heart coherence, a smooth and steady heart rhythm associated with feelings like gratitude and compassion, and believe it benefits health. This is promising but still debated, and most of the work comes from one research group.", "People who love each other align", "When people are emotionally close, their bodies begin to move in rhythm. In a 2011 study of a fire-walking ritual in Spain, Ivana Konvalinka found that the heart rates of the walkers synchronized with those of family and friends watching, but not with strangers. In 2018, Pavel Goldstein found that when a partner held the hand of a woman in pain, their brain waves began to synchronize, and her pain decreased. The more empathy the partner felt, the stronger the effect.", "These connections travel through things we can see, hear and feel: a face, a voice, a touch, a shared breath. We are built to be affected by one another.", "The heart can be changed", "The brain rewires itself throughout life. This is called neuroplasticity. London taxi drivers who memorized the city's streets developed a larger region of the brain used for navigation. People who practice compassion show lasting changes in how their brains respond to suffering. We become, in part, what we repeatedly practice.", "I will give you a new heart and put a new spirit in you; I will remove from you your heart of stone and give you a heart of flesh.", "— Ezekiel 36:26 (NIV)", "Receiver, transmuter, transmitter", "Here is how I understand the heart in God's design. It is a receiver: it was made to receive the love of God, who loved us first. It is a transmuter: what it receives, it transforms, turning God's love into patience, kindness, forgiveness and courage that fit the life in front of us. And it is a transmitter: what has been transformed flows outward to others, in the way we speak, touch, serve and pray.", "When the heart is cut off from God, it can still receive the world's influences, but what it transforms is often fear, pride and want, and what it sends out wounds rather than heals. When the heart is aligned with Yeshua, love comes in, love is transformed and love goes out.", "The science does not prove this picture. But it gives it a body to stand in. The physical heart really does receive signals, really does shape them, and really does send its influence through the whole person and into the people around us.", "Love comes in. Love is transformed. Love goes out.", "We love because he first loved us.", "— 1 John 4:19 (NIV)", "The heart receives from God and gives to others. But what about the love we send that no one sees, the love we speak to God on behalf of someone else? What does prayer do?"], "c": ["v", "cite", "first", "sh", "ev ev-e", "ev ev-e", "ev ev-e", "ev ev-m", "sh", "ev ev-e", "", "sh", "ev ev-e", "v", "cite", "sh", "ev ev-t", "", "", "lt", "v", "cite", ""]}, {"t": "The Unseen Power of Prayer", "n": 7, "kind": "ch", "p": ["Therefore confess your sins to each other and pray for each other so that you may be healed. The prayer of a righteous person is powerful and effective.", "— James 5:16 (NIV)", "Prayer is the most natural thing in the world for a believer and one of the most mysterious. We speak to someone we cannot see. We ask for things we cannot control. We pray for people who may never know we prayed. What happens when we do?", "This chapter tries to answer honestly. Some of what we want to know, science can tell us. Some of it, science has tested and not found. And some of it lies beyond what any instrument can reach.", "What prayer does in the one who prays", "Prayer measurably changes the person praying. As we saw in chapter four, brain imaging shows changes in attention, emotion and the brain's sense of self during prayer. Personal prayer engages the brain regions we use in close relationships. Regular prayer and worship are associated with lower stress and greater hope for many people.", "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus.", "— Philippians 4:6–7 (NIV)", "What the trials found", "Over the past forty years, researchers have tried to test whether prayer offered by strangers improves the health of patients who are being prayed for.", "The early studies, by Randolph Byrd in 1988 and William Harris in 1999, reported small benefits but had problems in their methods. Larger and more careful trials followed. The MANTRA II study in 2005 and the STEP study led by Herbert Benson in 2006, with more than 1,800 heart-surgery patients, found no improvement in those who were prayed for. In STEP, patients who knew they were being prayed for had slightly more complications. In 2009, a Cochrane review of ten trials and 7,646 patients concluded that there was no clear evidence of an effect either way.", "That is a sobering result, and it should be stated plainly. Under the conditions of these trials, prayer by strangers did not produce a measurable change in health outcomes.", "This does not mean prayer is powerless. It may mean that prayer is not a dose. The prayer James describes happens within relationship, among people who confess to each other and care for each other, offered to a God who is a person and not a mechanism. A controlled experiment can measure medicine. It may not be able to measure love freely given and freely answered.", "Can intention reach another person?", "Some researchers have asked a bolder question: can one person's focused intention affect another person's body at a distance, even without their awareness?", "In 2005, Jeanne Achterberg and colleagues placed eleven people in an MRI scanner while a healer they knew, isolated in another room, sent them healing intentions at random times. The researchers reported differences in the recipients' brain activity during the sending periods. But the study was small, its timing method had weaknesses, and it has not been independently repeated. A 2004 review by Stefan Schmidt of thirty-six distant-intention studies found a very small overall effect that disappeared in the best-designed studies.", "Some people have suggested that prayer might travel from person to person as an electromagnetic signal, perhaps through the heart's field. This booklet treats that idea as a hypothesis worth exploring, not as established fact. The heart's magnetic field is real, but it is very weak and fades within inches of the body, and no study has shown it carrying prayer between people.", "What we can say with confidence", "So where does that leave us? It leaves us exactly where Yeshua placed us.", "But when you pray, go into your room, close the door and pray to your Father, who is unseen. Then your Father, who sees what is done in secret, will reward you.", "— Matthew 6:6 (NIV)", "Prayer is first a relationship with the Father. It changes the one who prays, softening the heart, quieting fear and turning us toward others. It draws people together; the person who prays for someone begins to love them differently. And it is offered to a God who hears, even when we do not know what to ask.", "We do not know what we ought to pray for, but the Spirit himself intercedes for us through wordless groans.", "— Romans 8:26 (NIV)", "Prayer rises up the vertical beam and flows out along the horizontal one.", "On the shape of the cross, prayer travels both beams at once. It rises to God, and it reaches out to others. Whatever else science may one day discover, this much is certain: no one can pray sincerely for another person for long and stay unchanged toward them.", "If prayer changes the one who prays, where is that change tested most? Not in quiet rooms, but among people who are very different from us."], "c": ["v", "cite", "first", "", "sh", "ev ev-e", "v", "cite", "sh", "", "ev ev-e", "", "ev ev-t", "sh", "", "ev ev-h", "ev ev-h", "sh", "", "v", "cite", "", "v", "cite", "lt", "ev ev-t", ""]}, {"t": "The Purpose of Our Differences", "n": 8, "kind": "ch", "p": ["Look at any crowd and you will see it: every face is different. Different colors, ages, languages, cultures, temperaments, stories. Even within one family, children raised in the same home can be as different as strangers. Human differences are extraordinary, and they are also the source of most of our conflict.", "Why would God make us so different, knowing how hard it would be?", "Love that costs something", "If you love those who love you, what credit is that to you? Even sinners love those who love them.", "— Luke 6:32 (NIV)", "It is easy to love people who are like us, who agree with us and who love us back. That kind of love requires very little transformation. But Yeshua asked for more. He asked us to love across the lines that divide us: across culture, belief, class and even across hostility.", "But love your enemies, do good to them, and lend to them without expecting to get anything back. Then your reward will be great, and you will be children of the Most High, because he is kind to the ungrateful and wicked.", "— Luke 6:35 (NIV)", "Our differences are not a flaw in God's design. They are part of its purpose. Each person enters life through a different doorway, and each set of circumstances shapes the spirit in a different way. When different people meet, they test each other's love. That testing is where love grows deepest. If everyone were the same, we would never learn to love beyond ourselves.", "If everyone were the same, we would never learn to love beyond ourselves.", "Breaking the cycle", "Hostility tends to multiply. An insult invites an insult. A wound invites a wound. Families, communities and nations can spend generations returning harm for harm.", "Do not be overcome by evil, but overcome evil with good.", "— Romans 12:21 (NIV)", "Our bodies keep score of these cycles. Chronic hostility and conflict raise stress hormones and slow healing. Forgiveness lowers stress responses and, over time, is linked to better mental health. Holding a grudge is like keeping a stress alarm switched on.", "We also synchronize most easily with people we feel close to. In the fire-walking study, heart rates aligned between walkers and their loved ones, but not with strangers. Closeness shapes how our bodies respond to one another. But closeness can be built. Shared experiences, cooperation and genuine care can turn strangers into neighbors.", "When one person refuses to return harm for harm, the cycle breaks at that link. The chain of hostility has to pass through a human heart, and if that heart is aligned with Yeshua, what came in as hatred can go out as mercy. That is the transmuting heart at work in the hardest place.", "There is neither Jew nor Gentile, neither slave nor free, nor is there male and female, for you are all one in Christ Jesus.", "— Galatians 3:28 (NIV)", "Who is my neighbor?", "When a lawyer asked Yeshua, \"And who is my neighbor?\" Yeshua told the story of a Samaritan, a man from a despised group, who stopped to help a wounded stranger that religious leaders had passed by. The neighbor was not the one who looked the same. The neighbor was the one who showed mercy.", "The horizontal beam of the cross stretches as far as our differences go. It reaches the person across the street, across the aisle and across the world. Every difference is an invitation to let love reach a little further than it did before.", "If love grows here, through difference and difficulty, what happens to it when this life ends?"], "c": ["first", "", "sh", "v", "cite", "", "v", "cite", "ev ev-t", "lt", "sh", "", "v", "cite", "ev ev-e", "ev ev-e", "", "v", "cite", "sh", "", "", ""]}, {"t": "Preparing for Eternity", "n": 9, "kind": "ch", "p": ["So we fix our eyes not on what is seen, but on what is unseen, since what is seen is temporary, but what is unseen is eternal.", "— 2 Corinthians 4:18 (NIV)", "Everything we can see is temporary. Our bodies age. Our homes and possessions pass to others. Even our achievements fade from memory. The electrical body we explored in chapter five will one day grow still.", "But Scripture insists that something lasts.", "If I speak in the tongues of men or of angels, but do not have love, I am only a resounding gong or a clanging cymbal.", "— 1 Corinthians 13:1 (NIV)", "Love is patient, love is kind. It does not envy, it does not boast, it is not proud. It does not dishonor others, it is not self-seeking, it is not easily angered, it keeps no record of wrongs. Love does not delight in evil but rejoices with the truth. It always protects, always trusts, always hopes, always perseveres. Love never fails.", "— 1 Corinthians 13:4–8 (NIV)", "Love never fails. Knowledge will pass away. Prophecy will cease. Even faith and hope will one day become sight. But love remains, because God is love, and God is eternal.", "For now we see only a reflection as in a mirror; then we shall see face to face. Now I know in part; then I shall know fully, even as I am fully known. And now these three remain: faith, hope and love. But the greatest of these is love.", "— 1 Corinthians 13:12–13 (NIV)", "Becoming what we practice", "Neuroplasticity shows that our brains are shaped by what we repeatedly do, think and feel. Habits of attention become habits of the heart. Practicing compassion changes how we respond to suffering. Over a lifetime, our choices gradually shape who we are.", "I believe this points to something eternal. Earthly life is where the heart is formed. Every act of patience, every forgiveness offered, every prayer for another person shapes a heart that was made to love. Salvation is received through faith in Yeshua, not earned by any of this. But the love we learn here is not wasted when this life ends. It is the very thing that lasts.", "Do not conform to the pattern of this world, but be transformed by the renewing of your mind.", "— Romans 12:2 (NIV)", "Growth that continues", "The life to come is not the end of growth. God's creation is continuous; it does not stop. Aligned with Yeshua and with the Father, we will go on knowing and being known, loving and being loved, discovering more of God forever. Earth is not the whole school, but it is where the first lessons are learned.", "Earthly life is where the heart is formed. Love is the part of us that lasts.", "That is why every ordinary day matters. The difficult coworker, the aging parent, the child who tests our patience, the stranger who needs help: these are not interruptions to our purpose. They are our purpose. Each one is an opportunity to let love grow a little deeper before we see him face to face.", "All the directions of love we have explored meet in one place. It is time to go there."], "c": ["v", "cite", "first", "", "v", "cite", "v", "cite", "", "v", "cite", "sh", "ev ev-e", "ev ev-t", "v", "cite", "sh", "", "lt", "", ""]}, {"t": "The Center of the Cross", "n": 10, "kind": "ch", "p": ["We began with a question: why are we here?", "We have followed Yeshua's answer from a conversation with a teacher of the law, through the design of creation, into the electrical body and the transmuting heart, through the mystery of prayer and the challenge of our differences, all the way to eternity. Now we arrive at the center.", "Dear friends, let us love one another, for love comes from God. Everyone who loves has been born of God and knows God. Whoever does not love does not know God, because God is love.", "— 1 John 4:7–8 (NIV)", "The two beams and the four arms", "The cross has two beams. The vertical beam is love for God. The horizontal beam is love for others. These are the two greatest commandments, and on them hang all the Law and the Prophets.", "But the cross also has four arms, and each arm reaches toward an extreme. Life is constantly pulling us outward toward those ends. The wants of the flesh, the fears of the mind and the pressures of the world drag us away from the center, so that our lives tip out of balance.", "Here the two images come together. Love in both directions is what draws a person back from the extremes. When love rises to God and reaches out to others at the same time, the heart is pulled inward from every side toward the place where the beams meet. The center of the cross is balance. It is where we are aligned: us, Yeshua and God.", "The center of the cross is where every direction of love meets, and where we are aligned with Yeshua and the Father.", "No one has ever seen God; but if we love one another, God lives in us and his love is made complete in us.", "— 1 John 4:12 (NIV)", "That alignment is what Heaven is. It cannot be bought, measured or earned. It is received through faith in Yeshua, who stands at the center of the cross with his arms open in both directions. And once we are aligned with him, we begin to grow in the love that flows through that center.", "And so we know and rely on the love God has for us. God is love. Whoever lives in love lives in God, and God in them... There is no fear in love. But perfect love drives out fear.", "— 1 John 4:16, 18 (NIV)", "Why we are here", "So why are we here?", "We are here to learn, through Yeshua, to love as God loves. We are here to receive his love, to let it transform us and to give it away. We are here to love God with all our heart, soul and mind, and to love our neighbors, including the ones most different from us, as ourselves.", "The way we were made points in the same direction. A body built to respond to kindness and to be harmed by hatred. A heart that receives, transforms and sends. A brain that becomes what it practices. Bodies that align with those we love. Science did not invent these things. It discovered them, long after Yeshua told us how to live.", "We love because he first loved us. Whoever claims to love God yet hates a brother or sister is a liar... And he has given us this command: Anyone who loves God must also love their brother and sister.", "— 1 John 4:19–21 (NIV)", "An invitation", "If you have never received the love of God through Yeshua, the center of the cross is open to you. You do not have to earn your way there. You only have to come with an honest heart, because he reads the heart.", "If you already know him, the invitation is to go deeper: to let his love rise in you and reach through you, today, toward the next person in front of you.", "This is the science of love: not a formula, but a discovery. The Creator built love into the foundation of everything, and Yeshua showed us its shape.", "The story continues in The Center of the Cross."], "c": ["first", "", "v", "cite", "sh", "", "", "", "lt", "v", "cite", "", "v", "cite", "sh", "", "", "", "v", "cite", "sh", "", "", "", ""]}, {"t": "Evidence Register", "n": null, "kind": "back", "p": ["Every scientific statement in this booklet is listed here with its label, the main sources behind it and the chapters where it appears.", "The heart and brain produce measurable electrical and magnetic fields. Einthoven; Berger; Baule and McFee; Cohen. Chapter 5.", "The heart's magnetic field is about a hundred times the brain's and is detectable only very close to the body with sensitive instruments. Magnetocardiography literature. Chapter 5.", "Patterns of cell voltage help guide body shape and repair. Levin laboratory, Tufts University. Chapter 5.", "The heart has its own nervous system that is essential to its work. Armour; Chang and colleagues, Cell, 2026. Chapter 6.", "Heart signals shape what the brain perceives and feels. Garfinkel 2014; Thayer and Lane. Chapter 6.", "Heart coherence is a distinct state that benefits health. HeartMath Institute. Chapter 6.", "People who are close synchronize heart rate and brain activity. Konvalinka 2011; Goldstein 2018. Chapters 6 and 8.", "Compassion can be trained and changes the brain. Weng 2013; Klimecki 2013. Chapters 4 and 6.", "Grudges raise stress responses; forgiveness lowers them and improves mental health. Witvliet 2001; Wade and colleagues 2014. Chapters 2 and 8.", "Chronic stress and hostility slow healing and weaken immunity. Kiecolt-Glaser 1995 and 2005; Cohen 1991. Chapters 4 and 8.", "Prayer measurably changes the brain of the person praying. Newberg 2001 and 2003; Schjoedt 2009; Ferguson and Anderson 2018. Chapters 4 and 7.", "Controlled trials of prayer by strangers found no measurable effect on patients' health. Byrd 1988; Harris 1999; Krucoff 2005; Benson 2006; Cochrane review 2009. Chapter 7.", "Focused intention can affect another person's body at a distance without their awareness. Schmidt 2004; Achterberg 2005. Chapter 7.", "Prayer travels between people as an electromagnetic signal. No study has tested this directly. Chapter 7.", "Love is the foundation of the Law and the Prophets. Matthew 22:37–40. Chapters 2 and 10.", "Science discovers mechanisms the Creator already established. John 1:1–3; Romans 1:20. Chapter 3.", "The heart receives, transforms and transmits love. The author's interpretation. Chapter 6.", "Love extends beyond earthly existence. 1 Corinthians 13; 1 John 4:16. Chapters 9 and 10."], "c": ["", "ev ev-e", "ev ev-e", "ev ev-m", "ev ev-e", "ev ev-e", "ev ev-m", "ev ev-e", "ev ev-e", "ev ev-e", "ev ev-e", "ev ev-e", "ev ev-e", "ev ev-h", "ev ev-h", "ev ev-t", "ev ev-t", "ev ev-t", "ev ev-t"]}, {"t": "Scripture Index", "n": null, "kind": "back", "p": ["Genesis 2:7. Chapter 5.", "Psalm 139:13–14. Chapters 3 and 5.", "Proverbs 4:23. Chapter 6.", "Proverbs 17:22. Chapter 4.", "Ecclesiastes 3:11. Chapter 1.", "Ezekiel 36:26. Chapter 6.", "Matthew 5:44. Chapter 4.", "Matthew 6:6. Chapter 7.", "Matthew 6:34. Chapter 4.", "Matthew 22:37–40. Chapter 2.", "Luke 6:27–28, 31–32, 35–36. Chapters 4 and 8.", "John 1:1–3. Chapter 3.", "John 10:10. Chapter 1.", "John 13:34–35. Chapter 2.", "Romans 1:20. Chapter 3.", "Romans 8:26. Chapter 7.", "Romans 12:2. Chapter 9.", "Romans 12:21. Chapter 8.", "1 Corinthians 13:1, 4–8, 12–13. Chapter 9.", "2 Corinthians 4:18. Chapter 9.", "Galatians 3:28. Chapter 8.", "Ephesians 2:8–9. Chapter 2.", "Philippians 4:6–7. Chapter 7.", "Colossians 1:17. Chapter 3.", "James 5:16. Chapter 7.", "1 John 4:7–8, 12, 16, 18–21. Chapters 2, 6 and 10."], "c": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]}, {"t": "Scientific References", "n": null, "kind": "back", "p": ["Achterberg J, Cooke K, Richards T, Standish LJ, Kozak L, Lake J. Evidence for correlations between distant intentionality and brain function in recipients: a functional magnetic resonance imaging analysis. Journal of Alternative and Complementary Medicine, 2005.", "Ader R, Cohen N. Behaviorally conditioned immunosuppression. Psychosomatic Medicine, 1975.", "Baule GM, McFee R. Detection of the magnetic field of the heart. American Heart Journal, 1963.", "Benson H and colleagues. Study of the Therapeutic Effects of Intercessory Prayer (STEP). American Heart Journal, 2006.", "Byrd RC. Positive therapeutic effects of intercessory prayer in a coronary care unit population. Southern Medical Journal, 1988.", "Chang R and colleagues. Intrinsic cardiac neurons essential for heart function. Cell, 2026.", "Cohen D. Magnetoencephalography: evidence of magnetic fields produced by alpha-rhythm currents. Science, 1968.", "Cohen S, Tyrrell DA, Smith AP. Psychological stress and susceptibility to the common cold. New England Journal of Medicine, 1991.", "Ferguson MA, Anderson JS and colleagues. Reward, salience, and attentional networks are activated by religious experience in devout Mormons. Social Neuroscience, 2018.", "Garfinkel SN and colleagues. Fear from the heart: sensitivity to fear stimuli depends on individual heartbeats. Journal of Neuroscience, 2014.", "Goldstein P, Weissman-Fogel I, Dumas G, Shamay-Tsoory SG. Brain-to-brain coupling during handholding is associated with pain reduction. PNAS, 2018.", "Harris WS and colleagues. A randomized, controlled trial of the effects of remote, intercessory prayer on outcomes in patients admitted to the coronary care unit. Archives of Internal Medicine, 1999.", "Kiecolt-Glaser JK and colleagues. Slowing of wound healing by psychological stress. The Lancet, 1995.", "Kiecolt-Glaser JK and colleagues. Hostile marital interactions, proinflammatory cytokine production, and wound healing. Archives of General Psychiatry, 2005.", "Klimecki OM, Leiberg S, Lamm C, Singer T. Functional neural plasticity and associated changes in positive affect after compassion training. Cerebral Cortex, 2013.", "Konvalinka I and colleagues. Synchronized arousal between performers and related spectators in a fire-walking ritual. PNAS, 2011.", "Krucoff MW and colleagues. Music, imagery, touch, and prayer as adjuncts to interventional cardiac care: the MANTRA II study. The Lancet, 2005.", "Levin M. Bioelectric signaling: reprogrammable circuits underlying embryogenesis, regeneration, and cancer. Cell, 2021.", "Maguire EA and colleagues. Navigation-related structural change in the hippocampi of taxi drivers. PNAS, 2000.", "McCraty R. The energetic heart: bioelectromagnetic interactions within and between people. HeartMath Institute, 2003.", "Newberg A and colleagues. The measurement of regional cerebral blood flow during the complex cognitive task of meditation. Psychiatry Research: Neuroimaging, 2001.", "Newberg A, Pourdehnad M, Alavi A, d'Aquili EG. Cerebral blood flow during meditative prayer. Perceptual and Motor Skills, 2003.", "Roberts L, Ahmed I, Davison A. Intercessory prayer for the alleviation of ill health. Cochrane Database of Systematic Reviews, 2009.", "Schjoedt U and colleagues. Highly religious participants recruit areas of social cognition in personal prayer. Social Cognitive and Affective Neuroscience, 2009.", "Schmidt S, Schneider R, Utts J, Walach H. Distant intentionality and the feeling of being stared at: two meta-analyses. British Journal of Psychology, 2004.", "Thayer JF, Lane RD. Claude Bernard and the heart-brain connection: further elaboration of a model of neurovisceral integration. Neuroscience and Biobehavioral Reviews, 2009.", "Wade NG, Hoyt WT, Kidwell JE, Worthington EL. Efficacy of psychotherapeutic interventions to promote forgiveness: a meta-analysis. Journal of Consulting and Clinical Psychology, 2014.", "Weng HY and colleagues. Compassion training alters altruism and neural responses to suffering. Psychological Science, 2013.", "Witvliet CVO, Ludwig TE, Vander Laan KL. Granting forgiveness or harboring grudges: implications for emotion, physiology, and health. Psychological Science, 2001."], "c": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]}];
+const SHORTS = [{"t": "Before You Begin", "n": null, "kind": "front", "p": ["This is the Condensed Edition of The Science of Love. It carries the same message as the full edition in about fifteen minutes of reading. Each chapter gives you its illustration, the key Scripture, a brief summary, a scientific connection and one closing takeaway.", "Every scientific statement is labeled: Established science, Emerging research, Open hypothesis or Theological interpretation. Faith rests on Yeshua, not on a measurement, but honesty matters to faith.", "Scripture quotations are taken from The Holy Bible, New International Version® NIV® Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc. Used with permission. All rights reserved worldwide."], "c": ["", "", ""]}, {"t": "Why Are We Here?", "n": 1, "kind": "ch", "p": ["He has also set eternity in the human heart; yet no one can fathom what God has done from beginning to end.", "— Ecclesiastes 3:11 (NIV)", "Every person enters life through a doorway they did not choose: a particular family, place and time. We arrive marked in two ways, with a mind of wonder that reaches for meaning and a body of constant wants that reaches for comfort. The wants are loud, but the wonder keeps asking why we are here. Happiness fades, success is forgotten, and accident explains nothing about our longing for meaning. If there is one purpose for every human life, it must be one that anyone can pursue, rich or poor, strong or weak. When Yeshua was asked what matters most, he gave that answer plainly.", "We are temporary creatures with eternity set in our hearts."], "c": ["v", "cite", "first", "lt"]}, {"t": "The Two Greatest Commandments", "n": 2, "kind": "ch", "p": ["Love the Lord your God with all your heart and with all your soul and with all your mind... Love your neighbor as yourself. All the Law and the Prophets hang on these two commandments.", "— Matthew 22:37, 39–40 (NIV)", "Everything hangs on love. The first commandment runs vertically, rising from the heart to God. The second runs horizontally, reaching out to every other person. Together they form the shape of the cross, and they meet in the human heart, where Yeshua stands at the center. Learning to love is not how we earn Heaven. Salvation is received through a genuine relationship of faith with Yeshua, and love is the fruit of that relationship, not its price. If love is the foundation of everything, it should be written into the way we were made.", "Rehearsing a grudge raises heart rate and blood pressure; imagining forgiveness lowers them (Witvliet, 2001).", "We love because he first loved us."], "c": ["v", "cite", "first", "ev ev-e", "lt"]}, {"t": "The Creator and His Design", "n": 3, "kind": "ch", "p": ["Through him all things were made; without him nothing was made that has been made.", "— John 1:3 (NIV)", "If all things were made through the Word, creation is not random noise. It carries the intention of its Maker. Science does not invent what it finds; it discovers what God already put in place. His creation is perfect and continuous: he never goes backward to correct his work, because that would contradict his nature. Instead, creation keeps unfolding. Our bodies renew themselves every day, and our circumstances, even the conditions of our birth, become the soil in which the spirit grows. If creation carries the Creator's intent, then Yeshua's teaching should fit the design.", "Science is humanity's progressive discovery of the mechanisms the Creator already established.", "We were not made finished. We were made to grow."], "c": ["v", "cite", "first", "ev ev-t", "lt"]}, {"t": "Teachings Before Discovery", "n": 4, "kind": "ch", "p": ["But to you who are listening I say: Love your enemies, do good to those who hate you, bless those who curse you, pray for those who mistreat you.", "— Luke 6:27–28 (NIV)", "Yeshua taught in a world without microscopes, brain scanners or heart monitors, yet his words fit how we are built. He told us to love our enemies, not to worry about tomorrow, to be merciful and to pray. Two thousand years later, research shows that hatred and worry weigh on the body, that compassion strengthens the one who gives it, and that prayer changes the one who prays. He was not teaching science. He was teaching love. But the One through whom we were made knew how we work. So what in the body responds to love?", "Chronic stress and hostility slow healing; compassion can be trained; prayer measurably changes the brain of the person praying.", "Our instruments are catching up with his words."], "c": ["v", "cite", "first", "ev ev-e", "lt"]}, {"t": "The Electrical Human", "n": 5, "kind": "ch", "p": ["I praise you because I am fearfully and wonderfully made.", "— Psalm 139:14 (NIV)", "Scripture describes us as dust and breath, and the dust turns out to be electric. Every cell holds a small electrical charge. Nerves speak in electrical pulses, and the heart beats because a wave of electricity spreads through it about once a second. These currents create fields that hospitals measure every day with the ECG and EEG. The heart's field is the strongest in the body, about a hundred times the brain's, yet it is faint and fades within inches. At the center of this electrical body, setting its rhythm, is the heart.", "The body produces measurable electrical and magnetic fields.", "That these fields carry thoughts or prayers from one person to another is not established.", "You are dust and breath, and the dust is electric."], "c": ["v", "cite", "first", "ev ev-e", "ev ev-h", "lt"]}, {"t": "The Heart as a Transmuter", "n": 6, "kind": "ch", "p": ["Above all else, guard your heart, for everything you do flows from it.", "— Proverbs 4:23 (NIV)", "The heart is more than a pump. It sends more signals to the brain than it receives, and it has its own small nervous system. People who love each other begin to align, their heart rhythms and brain waves moving together. And the brain rewires itself around what we practice, so love can grow. In God's design the heart is a receiver, a transmuter and a transmitter: it receives God's love, transforms it into patience, kindness and forgiveness, and sends it out to others. The heart gives to people we can see. What about the love we send unseen?", "Heart-brain communication, physiological synchrony between close people and neuroplasticity are well documented.", "The heart as receiver, transmuter and transmitter of love is a theological picture that the science gives a body to stand in, not something it proves.", "Love comes in. Love is transformed. Love goes out."], "c": ["v", "cite", "first", "ev ev-e", "ev ev-t", "lt"]}, {"t": "The Unseen Power of Prayer", "n": 7, "kind": "ch", "p": ["Therefore confess your sins to each other and pray for each other so that you may be healed. The prayer of a righteous person is powerful and effective.", "— James 5:16 (NIV)", "Prayer changes the one who prays. It quiets fear, softens the heart and turns us toward the people we pray for. Large controlled trials of strangers praying for patients found no measurable health effect, and that should be said plainly. Perhaps prayer is not a dose. The prayer James describes lives within relationship, offered to a Father who is a person, not a mechanism. On the cross, prayer travels both beams at once, rising to God and reaching out to others. And the place where prayer is tested hardest is among people very different from us.", "Prayer measurably changes the brain of the person praying. Trials of prayer by strangers found no clear effect on health.", "Prayer traveling between people as an electromagnetic signal remains a hypothesis to explore, not an established fact.", "No one can pray sincerely for another person for long and stay unchanged toward them."], "c": ["v", "cite", "first", "ev ev-e", "ev ev-h", "lt"]}, {"t": "The Purpose of Our Differences", "n": 8, "kind": "ch", "p": ["Do not be overcome by evil, but overcome evil with good.", "— Romans 12:21 (NIV)", "Every face is different: color, age, language, culture, temperament, story. Our differences cause most of our conflict, so why would God make us this way? Because loving people like us requires little change. Yeshua asked for more: love across every line that divides, even toward enemies. Our differences are not a flaw in God's design but part of its purpose, because that is where love grows deepest. Hostility multiplies, harm for harm, until it passes through a heart aligned with Yeshua. There, what came in as hatred goes out as mercy, and the chain breaks at that link.", "Chronic hostility keeps the body's stress response switched on; forgiveness turns it down and is linked to better mental health.", "If everyone were the same, we would never learn to love beyond ourselves."], "c": ["v", "cite", "first", "ev ev-e", "lt"]}, {"t": "Preparing for Eternity", "n": 9, "kind": "ch", "p": ["Love never fails... And now these three remain: faith, hope and love. But the greatest of these is love.", "— 1 Corinthians 13:8, 13 (NIV)", "Everything we can see is temporary. Our bodies age, our possessions pass to others and our achievements fade. But love never fails, because God is love and God is eternal. Earthly life is where the heart is formed. Every act of patience, every forgiveness and every prayer for another shapes a heart made to love. Salvation is received through faith, not earned by any of this, but the love we learn here is the part of us that lasts. Growth does not end with this life. Every direction of love we have explored meets in one place.", "Neuroplasticity shows we gradually become what we repeatedly practice.", "Earthly life is where the heart is formed. Love is the part of us that lasts."], "c": ["v", "cite", "first", "ev ev-e", "lt"]}, {"t": "The Center of the Cross", "n": 10, "kind": "ch", "p": ["No one has ever seen God; but if we love one another, God lives in us and his love is made complete in us.", "— 1 John 4:12 (NIV)", "The cross has two beams of love: up to God and out to others. It also has four arms, each reaching toward an extreme. The wants of the flesh, the fears of the mind and the pressures of the world pull us out toward those ends. Love in both directions draws us back from every side to the center, where we are aligned: us, Yeshua and God. That alignment is Heaven. It cannot be bought or earned; it is received through faith in Yeshua, who reads the heart and stands at the center with open arms.", "So why are we here? To learn, through Yeshua, to love as God loves: to receive his love, let it transform us and give it away.", "Science did not invent love's design. It discovered it, long after Yeshua showed us how to live.", "The center of the cross is open to every honest heart. The story continues in The Center of the Cross."], "c": ["v", "cite", "first", "", "ev ev-t", "lt"]}, {"t": "Evidence Register", "n": null, "kind": "back", "p": ["Every scientific statement in this booklet is listed here with its label, the main sources behind it and the chapters where it appears.", "The heart and brain produce measurable electrical and magnetic fields. Einthoven; Berger; Baule and McFee; Cohen. Chapter 5.", "The heart's magnetic field is about a hundred times the brain's and is detectable only very close to the body with sensitive instruments. Magnetocardiography literature. Chapter 5.", "Patterns of cell voltage help guide body shape and repair. Levin laboratory, Tufts University. Chapter 5.", "The heart has its own nervous system that is essential to its work. Armour; Chang and colleagues, Cell, 2026. Chapter 6.", "Heart signals shape what the brain perceives and feels. Garfinkel 2014; Thayer and Lane. Chapter 6.", "Heart coherence is a distinct state that benefits health. HeartMath Institute. Chapter 6.", "People who are close synchronize heart rate and brain activity. Konvalinka 2011; Goldstein 2018. Chapters 6 and 8.", "Compassion can be trained and changes the brain. Weng 2013; Klimecki 2013. Chapters 4 and 6.", "Grudges raise stress responses; forgiveness lowers them and improves mental health. Witvliet 2001; Wade and colleagues 2014. Chapters 2 and 8.", "Chronic stress and hostility slow healing and weaken immunity. Kiecolt-Glaser 1995 and 2005; Cohen 1991. Chapters 4 and 8.", "Prayer measurably changes the brain of the person praying. Newberg 2001 and 2003; Schjoedt 2009; Ferguson and Anderson 2018. Chapters 4 and 7.", "Controlled trials of prayer by strangers found no measurable effect on patients' health. Byrd 1988; Harris 1999; Krucoff 2005; Benson 2006; Cochrane review 2009. Chapter 7.", "Focused intention can affect another person's body at a distance without their awareness. Schmidt 2004; Achterberg 2005. Chapter 7.", "Prayer travels between people as an electromagnetic signal. No study has tested this directly. Chapter 7.", "Love is the foundation of the Law and the Prophets. Matthew 22:37–40. Chapters 2 and 10.", "Science discovers mechanisms the Creator already established. John 1:1–3; Romans 1:20. Chapter 3.", "The heart receives, transforms and transmits love. The author's interpretation. Chapter 6.", "Love extends beyond earthly existence. 1 Corinthians 13; 1 John 4:16. Chapters 9 and 10."], "c": ["", "ev ev-e", "ev ev-e", "ev ev-m", "ev ev-e", "ev ev-e", "ev ev-m", "ev ev-e", "ev ev-e", "ev ev-e", "ev ev-e", "ev ev-e", "ev ev-e", "ev ev-h", "ev ev-h", "ev ev-t", "ev ev-t", "ev ev-t", "ev ev-t"]}, {"t": "Scripture Index", "n": null, "kind": "back", "p": ["Genesis 2:7. Chapter 5.", "Psalm 139:13–14. Chapters 3 and 5.", "Proverbs 4:23. Chapter 6.", "Proverbs 17:22. Chapter 4.", "Ecclesiastes 3:11. Chapter 1.", "Ezekiel 36:26. Chapter 6.", "Matthew 5:44. Chapter 4.", "Matthew 6:6. Chapter 7.", "Matthew 6:34. Chapter 4.", "Matthew 22:37–40. Chapter 2.", "Luke 6:27–28, 31–32, 35–36. Chapters 4 and 8.", "John 1:1–3. Chapter 3.", "John 10:10. Chapter 1.", "John 13:34–35. Chapter 2.", "Romans 1:20. Chapter 3.", "Romans 8:26. Chapter 7.", "Romans 12:2. Chapter 9.", "Romans 12:21. Chapter 8.", "1 Corinthians 13:1, 4–8, 12–13. Chapter 9.", "2 Corinthians 4:18. Chapter 9.", "Galatians 3:28. Chapter 8.", "Ephesians 2:8–9. Chapter 2.", "Philippians 4:6–7. Chapter 7.", "Colossians 1:17. Chapter 3.", "James 5:16. Chapter 7.", "1 John 4:7–8, 12, 16, 18–21. Chapters 2, 6 and 10."], "c": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]}, {"t": "Scientific References", "n": null, "kind": "back", "p": ["Achterberg J, Cooke K, Richards T, Standish LJ, Kozak L, Lake J. Evidence for correlations between distant intentionality and brain function in recipients: a functional magnetic resonance imaging analysis. Journal of Alternative and Complementary Medicine, 2005.", "Ader R, Cohen N. Behaviorally conditioned immunosuppression. Psychosomatic Medicine, 1975.", "Baule GM, McFee R. Detection of the magnetic field of the heart. American Heart Journal, 1963.", "Benson H and colleagues. Study of the Therapeutic Effects of Intercessory Prayer (STEP). American Heart Journal, 2006.", "Byrd RC. Positive therapeutic effects of intercessory prayer in a coronary care unit population. Southern Medical Journal, 1988.", "Chang R and colleagues. Intrinsic cardiac neurons essential for heart function. Cell, 2026.", "Cohen D. Magnetoencephalography: evidence of magnetic fields produced by alpha-rhythm currents. Science, 1968.", "Cohen S, Tyrrell DA, Smith AP. Psychological stress and susceptibility to the common cold. New England Journal of Medicine, 1991.", "Ferguson MA, Anderson JS and colleagues. Reward, salience, and attentional networks are activated by religious experience in devout Mormons. Social Neuroscience, 2018.", "Garfinkel SN and colleagues. Fear from the heart: sensitivity to fear stimuli depends on individual heartbeats. Journal of Neuroscience, 2014.", "Goldstein P, Weissman-Fogel I, Dumas G, Shamay-Tsoory SG. Brain-to-brain coupling during handholding is associated with pain reduction. PNAS, 2018.", "Harris WS and colleagues. A randomized, controlled trial of the effects of remote, intercessory prayer on outcomes in patients admitted to the coronary care unit. Archives of Internal Medicine, 1999.", "Kiecolt-Glaser JK and colleagues. Slowing of wound healing by psychological stress. The Lancet, 1995.", "Kiecolt-Glaser JK and colleagues. Hostile marital interactions, proinflammatory cytokine production, and wound healing. Archives of General Psychiatry, 2005.", "Klimecki OM, Leiberg S, Lamm C, Singer T. Functional neural plasticity and associated changes in positive affect after compassion training. Cerebral Cortex, 2013.", "Konvalinka I and colleagues. Synchronized arousal between performers and related spectators in a fire-walking ritual. PNAS, 2011.", "Krucoff MW and colleagues. Music, imagery, touch, and prayer as adjuncts to interventional cardiac care: the MANTRA II study. The Lancet, 2005.", "Levin M. Bioelectric signaling: reprogrammable circuits underlying embryogenesis, regeneration, and cancer. Cell, 2021.", "Maguire EA and colleagues. Navigation-related structural change in the hippocampi of taxi drivers. PNAS, 2000.", "McCraty R. The energetic heart: bioelectromagnetic interactions within and between people. HeartMath Institute, 2003.", "Newberg A and colleagues. The measurement of regional cerebral blood flow during the complex cognitive task of meditation. Psychiatry Research: Neuroimaging, 2001.", "Newberg A, Pourdehnad M, Alavi A, d'Aquili EG. Cerebral blood flow during meditative prayer. Perceptual and Motor Skills, 2003.", "Roberts L, Ahmed I, Davison A. Intercessory prayer for the alleviation of ill health. Cochrane Database of Systematic Reviews, 2009.", "Schjoedt U and colleagues. Highly religious participants recruit areas of social cognition in personal prayer. Social Cognitive and Affective Neuroscience, 2009.", "Schmidt S, Schneider R, Utts J, Walach H. Distant intentionality and the feeling of being stared at: two meta-analyses. British Journal of Psychology, 2004.", "Thayer JF, Lane RD. Claude Bernard and the heart-brain connection: further elaboration of a model of neurovisceral integration. Neuroscience and Biobehavioral Reviews, 2009.", "Wade NG, Hoyt WT, Kidwell JE, Worthington EL. Efficacy of psychotherapeutic interventions to promote forgiveness: a meta-analysis. Journal of Consulting and Clinical Psychology, 2014.", "Weng HY and colleagues. Compassion training alters altruism and neural responses to suffering. Psychological Science, 2013.", "Witvliet CVO, Ludwig TE, Vander Laan KL. Granting forgiveness or harboring grudges: implications for emotion, physiology, and health. Psychological Science, 2001."], "c": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]}];
+let STORY = FULL;
+const META = [["gold", "A word about how this booklet is written."], ["blue", "Every person enters this world through a moment that will never happen again."], ["gold", "All the Law and the Prophets hang on these two commandments."], ["gold", "Through him all things were made."], ["amber", "He taught what instruments would measure two thousand years later."], ["blue", "Every heartbeat is an electrical event."], ["gold", "The heart receives, transforms and gives."], ["blue", "The prayer of a righteous person is powerful and effective."], ["amber", "Our differences are the training ground of love."], ["green", "Love never fails."], ["gold", "Where every direction of love meets."], ["green", "How strong is each claim in this booklet?"], ["green", "Every passage quoted, in the New International Version."], ["green", "The research behind each chapter."]];
+const BOOK='The Science of Love',SUB='Understanding Why We Are Here Through the Teachings of Yeshua';
+const COVER_CAP = 'A companion to The Center of the Cross. '+SUB+'.';
+function pcls(ci,i,t){return STORY[ci].c[i]||''}
+const artOf=ci=>ci<0?0:(STORY[ci].kind==='ch'?STORY[ci].n:(STORY[ci].kind==='front'?0:11));
+const chLabel=ci=>STORY[ci].kind==='ch'?'Chapter '+STORY[ci].n:(STORY[ci].kind==='front'?'Welcome':'Reference');
+
+/* ---------- illustrations ---------- */
+// The Science of Love — illustration library (canvas 2D). Original procedural art.
+// Every scene is a pure function of (ctx, W, H, t, o): t = seconds, deterministic frames.
+const PAL={gold:'#E9B04F',goldHi:'#FFE3A3',night:'#070B16',navy:'#0E1830',blue:'#2C4A78',ice:'#9CC3F0',ember:'#C8662E',sage:'#7FA36B'};
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function hexA(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
+function vgrad(c,y0,y1,stops){const g=c.createLinearGradient(0,y0,0,y1);stops.forEach(([o,k])=>g.addColorStop(o,k));return g}
+function rgrad(c,x,y,r0,r1,stops){const g=c.createRadialGradient(x,y,r0,x,y,r1);stops.forEach(([o,k])=>g.addColorStop(o,k));return g}
+function glow(c,x,y,r,col,a){if(r<=0)return;c.save();c.globalCompositeOperation='lighter';c.fillStyle=rgrad(c,x,y,0,r,[[0,hexA(col,a)],[.35,hexA(col,a*.35)],[1,hexA(col,0)]]);c.fillRect(x-r,y-r,r*2,r*2);c.restore()}
+function vignette(c,W,H,a=.5){c.save();c.fillStyle=rgrad(c,W/2,H/2,Math.min(W,H)*.35,Math.hypot(W,H)*.62,[[0,'rgba(0,0,0,0)'],[1,`rgba(2,3,8,${a})`]]);c.fillRect(0,0,W,H);c.restore()}
+function sky(c,W,H,stops){c.fillStyle=vgrad(c,0,H,stops);c.fillRect(0,0,W,H)}
+function stars(c,W,H,n,seed,t,hmax=.7){const r=rng(seed);for(let i=0;i<n;i++){const x=r()*W,y=r()*H*hmax,s=r()*1.6+.3,ph=r()*6.28,tw=.55+.45*Math.sin(t*1.3+ph);c.fillStyle=`rgba(235,240,255,${(.25+r()*.6)*tw})`;c.beginPath();c.arc(x,y,s*Math.max(1,W/900),0,7);c.fill()}}
+function hills(c,W,y,amp,col,seed){const r=rng(seed);const k=[r()*6,r()*6,r()*6];c.fillStyle=col;c.beginPath();c.moveTo(0,c.canvas.height);for(let x=0;x<=W;x+=W/60){const u=x/W;c.lineTo(x,y-amp*(.5*Math.sin(u*3.1+k[0])+.3*Math.sin(u*7.3+k[1])+.2*Math.sin(u*13+k[2])))}c.lineTo(W,c.canvas.height);c.closePath();c.fill()}
+function motes(c,W,H,t,n,col,seed,size=2.4,a=.6){const r=rng(seed);c.save();c.globalCompositeOperation='lighter';for(let i=0;i<n;i++){const x0=r()*W,y0=r()*H,sp=10+r()*25,ph=r()*6.28;const y=((y0-t*sp)%H+H)%H,x=x0+Math.sin(t*.6+ph)*12;const al=a*(.4+.6*Math.sin(t+ph)**2);c.fillStyle=hexA(col,al);c.beginPath();c.arc(x,y,size*(.5+r())*Math.max(1,W/900),0,7);c.fill()}c.restore()}
+// a calm human silhouette. o:{x,y(feet),h,col,pose:'stand'|'kneel'|'sit',arms:'down'|'open'|'up'|'heart',light}
+function figure(c,o){const {x,y,h}=o,col=o.col||'#0b0f1a',u=h/8;c.save();c.fillStyle=col;c.strokeStyle=col;c.lineCap='round';c.lineJoin='round';
+  let hy,sy,hipY;if(o.pose==='kneel'){hipY=y-u*2.1;sy=hipY-u*2.6;hy=sy-u*1.05}else if(o.pose==='sit'){hipY=y-u*1.6;sy=hipY-u*2.7;hy=sy-u*1.05}else{hipY=y-u*3.9;sy=hipY-u*2.8;hy=sy-u*1.05}
+  c.beginPath();c.arc(x,hy,u*.62,0,7);c.fill();
+  c.beginPath();c.moveTo(x-u*.95,sy+u*.15);c.quadraticCurveTo(x,sy-u*.35,x+u*.95,sy+u*.15);c.lineTo(x+u*.7,hipY);c.lineTo(x-u*.7,hipY);c.closePath();c.fill();
+  c.lineWidth=u*.55;
+  if(o.pose==='kneel'){c.beginPath();c.moveTo(x-u*.3,hipY);c.lineTo(x-u*.2,y-u*.2);c.lineTo(x-u*1.8,y-u*.15);c.stroke();c.beginPath();c.moveTo(x+u*.3,hipY);c.lineTo(x+u*1.3,hipY+u*.2);c.lineTo(x+u*1.2,y);c.stroke()}
+  else if(o.pose==='sit'){c.beginPath();c.moveTo(x-u*.3,hipY);c.lineTo(x+u*1.5,hipY);c.lineTo(x+u*1.6,y);c.stroke();c.beginPath();c.moveTo(x+u*.3,hipY);c.lineTo(x+u*1.7,hipY+u*.1);c.lineTo(x+u*1.9,y);c.stroke()}
+  else{c.beginPath();c.moveTo(x-u*.35,hipY);c.lineTo(x-u*.45,y);c.stroke();c.beginPath();c.moveTo(x+u*.35,hipY);c.lineTo(x+u*.45,y);c.stroke()}
+  c.lineWidth=u*.42;const sh=[[x-u*.85,sy+u*.3],[x+u*.85,sy+u*.3]];const a=o.arms||'down';
+  sh.forEach(([sx,sy2],i)=>{const d=i?1:-1;c.beginPath();c.moveTo(sx,sy2);
+    if(a==='open'){c.lineTo(sx+d*u*1.2,sy2+u*.4);c.lineTo(sx+d*u*2.3,sy2+u*.1)}
+    else if(a==='up'){c.lineTo(sx+d*u*.9,sy2-u*1.1);c.lineTo(sx+d*u*1.3,sy2-u*2.3)}
+    else if(a==='heart'){c.lineTo(sx+d*u*.35,sy2+u*1.3);c.lineTo(x+d*u*.15,sy2+u*.85)}
+    else if(a==='pray'){c.lineTo(sx+d*u*.25,sy2+u*1.2);c.lineTo(x,sy2+u*.3)}
+    else if(a==='hand'){c.lineTo(sx+d*u*.3,sy2+u*1.4);c.lineTo(sx+d*u*.9,sy2+u*2.4)}
+    else{c.lineTo(sx+d*u*.2,sy2+u*1.5);c.lineTo(sx+d*u*.25,sy2+u*2.7)}
+    c.stroke()});
+  c.restore();return {hx:x,hy,cx:x,cy:sy+u*.9,u}}
+function heartPath(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.35);c.bezierCurveTo(x-s*1.1,y-s*.35,x-s*.55,y-s*1.05,x,y-s*.55);c.bezierCurveTo(x+s*.55,y-s*1.05,x+s*1.1,y-s*.35,x,y+s*.35);c.closePath()}
+function heartLight(c,x,y,r,t,a=1){const p=.85+.15*Math.sin(t*2.4)**8;glow(c,x,y,r*7*p,PAL.gold,.35*a);glow(c,x,y,r*2.2*p,PAL.goldHi,.8*a);c.save();c.globalAlpha=a;c.fillStyle='#FFF4D6';c.beginPath();c.arc(x,y,r*.55*p,0,7);c.fill();c.restore()}
+function label(c,W,H,text){if(W<300)return;const fs=Math.max(11,Math.round(W/58));c.save();c.font=`600 ${fs}px Lato, system-ui, sans-serif`;c.fillStyle='rgba(255,244,214,.75)';c.textBaseline='top';const max=W*.86;let ln="",y=Math.max(fs*1.1,H*.03);for(const w of text.split(' ')){const t=ln?ln+' '+w:w;if(c.measureText(t).width>max&&ln){c.fillText(ln,W*.07,y);y+=fs*1.35;ln=w}else ln=t}c.fillText(ln,W*.07,y);c.restore()}
+const isV=(W,H)=>H/W>1.15;
+
+// 1. Why are we here: one figure under a vast night sky, a small gold light at the heart
+function sceneSky(c,W,H,t){sky(c,W,H,[[0,'#04060f'],[.55,'#101c3a'],[.8,'#2a3a63'],[1,'#3b3550']]);
+  stars(c,W,H,260,7,t,.85);
+  const r=rng(3);c.save();c.globalCompositeOperation='lighter';for(let i=0;i<5;i++){const y=H*(.18+i*.05);c.fillStyle=`rgba(140,170,255,${.025})`;c.beginPath();c.ellipse(W*.6,y,W*.7,H*.05,-.35,0,7);c.fill()}c.restore();
+  const sh=(t%9)/9;if(sh<.18){const k=sh/.18;const x=W*(.15+.5*k),y=H*(.12+.12*k);c.strokeStyle=`rgba(255,240,210,${.8*(1-k)})`;c.lineWidth=Math.max(1,W/500);c.beginPath();c.moveTo(x,y);c.lineTo(x-W*.08,y-H*.02);c.stroke()}
+  const g=H*(isV(W,H)?.8:.82);hills(c,W,g,H*.05,'#141a2c',11);hills(c,W,g+H*.04,H*.03,'#0a0e19',5);
+  const f=figure(c,{x:W*.5,y:g+H*.05,h:H*.2,col:'#05070d',arms:'down'});heartLight(c,f.cx,f.cy,f.u*.5,t)}
+// 2. The two commandments: the cross as two beams of love
+function sceneBeams(c,W,H,t){sky(c,W,H,[[0,'#120c06'],[.5,'#1c1409'],[1,'#07060a']]);const cx=W/2,cy=H*(isV(W,H)?.46:.44),s=Math.min(W,H);
+  const k=(t%6)/6;c.save();c.globalCompositeOperation='lighter';
+  c.fillStyle=vgrad(c,0,cy,[[0,hexA(PAL.goldHi,.55)],[1,hexA(PAL.gold,.12)]]);c.fillRect(cx-s*.025,0,s*.05,cy);
+  c.fillStyle=vgrad(c,cy,H,[[0,hexA(PAL.gold,.2)],[1,hexA(PAL.gold,0)]]);c.fillRect(cx-s*.022,cy,s*.044,H-cy);
+  const hg=c.createLinearGradient(0,0,W,0);hg.addColorStop(0,hexA(PAL.gold,.05));hg.addColorStop(.5,hexA(PAL.goldHi,.5));hg.addColorStop(1,hexA(PAL.gold,.05));c.fillStyle=hg;c.fillRect(0,cy-s*.022,W,s*.044);
+  for(let i=0;i<3;i++){const p=(k+i/3)%1;glow(c,cx,cy-p*cy,s*.05,PAL.goldHi,.5*(1-p));glow(c,cx-p*W*.5,cy,s*.04,PAL.goldHi,.45*(1-p));glow(c,cx+p*W*.5,cy,s*.04,PAL.goldHi,.45*(1-p))}
+  glow(c,cx,-s*.1,s*.6,PAL.goldHi,.25);c.restore();
+  heartLight(c,cx,cy,s*.03,t);
+  const g=H*.9;glow(c,cx,g,Math.max(W,H)*.6,PAL.ember,.35);c.fillStyle=vgrad(c,g,H,[[0,'#3a2510'],[1,'#120b05']]);c.fillRect(0,g,W,H-g);const n=isV(W,H)?3:5;
+  for(let i=0;i<n;i++){[-1,1].forEach(d=>{const x=cx+d*(W*.14+i*W*.36/n),h=H*(.13-i*.012);glow(c,x,g-h*.45,h*.7,PAL.gold,.22);const f=figure(c,{x,y:g+H*.02,h,col:'#050302',arms:i%2?'heart':'open'});glow(c,f.cx,f.cy,f.u*1.5,PAL.gold,.45)})}}
+// 4. Teachings before discovery: a hillside teacher and listeners; an instrument trace across the sky
+function sceneTrace(c,W,H,t){sky(c,W,H,[[0,'#160c18'],[.45,'#5a2f2a'],[.7,'#c9773f'],[1,'#3a1d12']]);glow(c,W*.72,H*.62,Math.min(W,H)*.5,'#FFC77A',.45);
+  const y0=H*.3,amp=H*.06;c.save();c.strokeStyle='rgba(255,236,200,.85)';c.lineWidth=Math.max(1.5,W/400);c.shadowColor='#FFE3A3';c.shadowBlur=12;c.beginPath();
+  for(let x=0;x<=W;x+=2){const u=(x/W*3+t*.25)%1;let v=0;if(u>.4&&u<.44)v=-.25;else if(u>.47&&u<.5)v=1.6*Math.sin((u-.47)/.03*Math.PI);else if(u>.5&&u<.53)v=-.5*Math.sin((u-.5)/.03*Math.PI);else if(u>.62&&u<.72)v=-.35*Math.sin((u-.62)/.1*Math.PI);const fade=clamp(x/(W*.25))*clamp((W-x)/(W*.15));c.globalAlpha=fade;x?c.lineTo(x,y0-v*amp):c.moveTo(x,y0)}c.stroke();c.restore();
+  const g=H*.78;hills(c,W,g,H*.06,'#2a140c',4);c.fillStyle='#160a06';c.beginPath();c.moveTo(0,H);c.lineTo(0,g+H*.03);c.quadraticCurveTo(W*.3,g-H*.08,W*.55,g+H*.06);c.lineTo(W,g+H*.1);c.lineTo(W,H);c.fill();
+  const tch=figure(c,{x:W*.3,y:g-H*.02,h:H*.16,col:'#0d0604',arms:'open'});glow(c,tch.cx,tch.cy,tch.u*3,PAL.gold,.3);
+  const r=rng(9);for(let i=0;i<(isV(W,H)?5:8);i++){figure(c,{x:W*(.45+i*.07)+r()*10,y:g+H*(.07+r()*.04),h:H*.1,col:'#0d0604',pose:'sit'})}
+  motes(c,W,H,t,30,'#FFD9A0',2,2,.5)}
+// 5. The electrical human: anatomy with field lines that fade fast with distance
+function sceneField(c,W,H,t){sky(c,W,H,[[0,'#020611'],[1,'#0a1630']]);const s=Math.min(W,H),cx=W/2,cy=H*.5,h=H*.78;
+  c.save();c.strokeStyle='rgba(120,160,220,.07)';c.lineWidth=1;for(let x=0;x<W;x+=s/24){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=0;y<H;y+=s/24){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}c.restore();
+  const top=cy-h/2,u=h/8,hx=cx,hy=top+u*.75,hcx=cx-u*.15,hcy=top+u*2.6;
+  c.save();c.strokeStyle='rgba(156,195,240,.55)';c.lineWidth=Math.max(1.2,s/420);c.fillStyle='rgba(60,100,170,.12)';
+  c.beginPath();c.arc(hx,hy,u*.62,0,7);c.fill();c.stroke();
+  c.beginPath();c.moveTo(cx-u*.3,hy+u*.6);c.lineTo(cx-u*.3,hy+u*.95);c.lineTo(cx-u*1.05,top+u*1.75);c.lineTo(cx-u*1.4,top+u*4.6);c.lineTo(cx-u*1.15,top+u*4.6);c.lineTo(cx-u*.9,top+u*2.6);c.lineTo(cx-u*.75,top+u*4.2);c.lineTo(cx-u*.6,h+top);c.lineTo(cx-u*.1,h+top);c.lineTo(cx,top+u*4.6);c.lineTo(cx+u*.1,h+top);c.lineTo(cx+u*.6,h+top);c.lineTo(cx+u*.75,top+u*4.2);c.lineTo(cx+u*.9,top+u*2.6);c.lineTo(cx+u*1.15,top+u*4.6);c.lineTo(cx+u*1.4,top+u*4.6);c.lineTo(cx+u*1.05,top+u*1.75);c.lineTo(cx+u*.3,hy+u*.95);c.lineTo(cx+u*.3,hy+u*.6);c.closePath();c.fill();c.stroke();c.restore();
+  // nerves: spine + branches with travelling pulses
+  const r=rng(21);c.save();c.strokeStyle='rgba(156,195,240,.25)';c.lineWidth=1;const paths=[];for(let i=0;i<14;i++){const y=top+u*(1.4+i*.22),d=i%2?1:-1;paths.push([[cx,y],[cx+d*u*(.5+r()*.4),y+u*.2],[cx+d*u*(1+r()*.3),y+u*(.5+r()*.6)]])}
+  paths.forEach(p=>{c.beginPath();c.moveTo(...p[0]);c.quadraticCurveTo(...p[1],...p[2]);c.stroke()});c.beginPath();c.moveTo(cx,hy+u*.6);c.lineTo(cx,top+u*4.4);c.stroke();c.restore();
+  c.save();c.globalCompositeOperation='lighter';paths.forEach((p,i)=>{const k=((t*.5+i*.13)%1);const q=1-k;const x=q*q*p[0][0]+2*q*k*p[1][0]+k*k*p[2][0],y=q*q*p[0][1]+2*q*k*p[1][1]+k*k*p[2][1];glow(c,x,y,u*.18,'#9CC3F0',.8)});c.restore();
+  // dipole field loops around the heart, alpha falling with size
+  c.save();for(let i=1;i<=7;i++){const R=u*.35*i*1.25,a=.55/(i*i*.45+.6);const ph=(t*.6)%1;c.strokeStyle=hexA(PAL.gold,a*(.75+.25*Math.sin(t*2.4-i*.5)));c.lineWidth=Math.max(1,s/600);[-1,1].forEach(d=>{c.beginPath();c.ellipse(hcx+d*R*.55,hcy,R*.55,R*.9,0,0,7);c.stroke()})}c.restore();
+  // brain glow, much fainter
+  glow(c,hx,hy,u*.9,'#9CC3F0',.35);heartLight(c,hcx,hcy,u*.32,t);
+  label(c,W,H,'Scientific visualization: fields shown close to the body, where they can be measured')}
+// 6. The heart as a transmuter: light received from above, transformed, sent outward; heart-brain link
+function sceneHeart(c,W,H,t){sky(c,W,H,[[0,'#0b0817'],[.6,'#1a0f1f'],[1,'#0a0608']]);const s=Math.min(W,H),cx=W*.5,cy=H*.56;
+  c.save();c.globalCompositeOperation='lighter';c.fillStyle=vgrad(c,0,cy,[[0,hexA(PAL.goldHi,.5)],[1,hexA(PAL.goldHi,.05)]]);c.beginPath();c.moveTo(cx-s*.18,0);c.lineTo(cx+s*.18,0);c.lineTo(cx+s*.03,cy);c.lineTo(cx-s*.03,cy);c.fill();
+  for(let i=0;i<4;i++){const p=(t*.35+i/4)%1;glow(c,cx,p*cy,s*.025,PAL.goldHi,.7*(1-p*.5))}
+  for(let i=0;i<5;i++){const p=(t*.25+i/5)%1;c.strokeStyle=hexA('#FFB46B',.45*(1-p));c.lineWidth=Math.max(1.5,s/300)*(1-p*.6);c.beginPath();c.arc(cx,cy,s*(.1+p*.55),0,7);c.stroke()}c.restore();
+  // brain above, vagus link with pulses both ways
+  const bx=cx,by=cy-s*.33;c.save();c.strokeStyle='rgba(156,195,240,.6)';c.lineWidth=Math.max(1.2,s/420);c.beginPath();c.ellipse(bx,by,s*.11,s*.075,0,0,7);c.stroke();c.beginPath();c.moveTo(bx-s*.1,by);c.bezierCurveTo(bx-s*.04,by-s*.05,bx+s*.02,by+s*.04,bx+s*.09,by-s*.02);c.stroke();
+  c.strokeStyle='rgba(156,195,240,.4)';c.beginPath();c.moveTo(bx+s*.02,by+s*.07);c.bezierCurveTo(bx+s*.07,by+s*.16,bx-s*.05,cy-s*.2,cx+s*.01,cy-s*.08);c.stroke();c.restore();
+  c.save();c.globalCompositeOperation='lighter';[[0,1],[.5,-1]].forEach(([o,d])=>{let k=(t*.4+o)%1;if(d<0)k=1-k;const q=1-k,P0=[bx+s*.02,by+s*.07],P1=[bx+s*.07,by+s*.16],P2=[bx-s*.05,cy-s*.2],P3=[cx+s*.01,cy-s*.08];const x=q**3*P0[0]+3*q*q*k*P1[0]+3*q*k*k*P2[0]+k**3*P3[0],y=q**3*P0[1]+3*q*q*k*P1[1]+3*q*k*k*P2[1]+k**3*P3[1];glow(c,x,y,s*.02,d>0?'#9CC3F0':PAL.goldHi,.9)});c.restore();
+  const p=1+.06*Math.sin(t*2.4)**8;glow(c,cx,cy,s*.32*p,'#FF8A4C',.35);c.save();c.fillStyle=rgrad(c,cx-s*.03,cy-s*.06,s*.01,s*.16,[[0,'#FFE7B0'],[.4,'#F2A14A'],[1,'#8F2E1E']]);heartPath(c,cx,cy+s*.02,s*.13*p);c.fill();c.restore();glow(c,cx,cy-s*.02,s*.07,PAL.goldHi,.7);
+  label(c,W,H,'Heart-brain link: scientific. Light: conceptual image')}
+// 7. Prayer: a person praying, light rising; another person far away. No beam drawn between them.
+function scenePrayer(c,W,H,t){sky(c,W,H,[[0,'#03050c'],[.6,'#0f1a35'],[1,'#1d2442']]);stars(c,W,H,200,31,t,.75);const s=Math.min(W,H),g=H*.82;
+  glow(c,W*.5,-s*.2,s*.8,'#BFD6FF',.18);
+  hills(c,W,g,H*.03,'#0b1022',8);c.fillStyle='#060912';c.fillRect(0,g+H*.02,W,H);
+  const f=figure(c,{x:W*.28,y:g+H*.03,h:H*.2,col:'#04060c',pose:'kneel',arms:'pray'});heartLight(c,f.cx,f.cy,f.u*.45,t);
+  c.save();c.globalCompositeOperation='lighter';for(let i=0;i<14;i++){const p=(t*.12+i/14)%1;const x=f.cx+Math.sin(i*2.3+t*.5)*s*.03*p*3,y=f.cy-p*(f.cy);glow(c,x,y,s*.012*(1-p*.4),PAL.goldHi,.7*(1-p))}c.restore();
+  const f2=figure(c,{x:W*.76,y:g-H*.005,h:H*.11,col:'#04060c',arms:'down'});glow(c,f2.cx,f2.cy,f2.u*1.4,PAL.gold,.25+.1*Math.sin(t*.7));
+  label(c,W,H,'Conceptual image')}
+// 8. Differences: varied people, hearts linked; a chain of hostility broken at one link
+function sceneDiff(c,W,H,t){sky(c,W,H,[[0,'#160c08'],[.55,'#6a3820'],[.8,'#a85a30'],[1,'#1a0b06']]);glow(c,W*.5,H*.62,Math.min(W,H)*.8,'#F2A060',.35);const s=Math.min(W,H),g=H*.84;
+  c.fillStyle='#0d0605';c.fillRect(0,g,W,H-g);const tones=['#1a0f0a','#0e0806','#22140d','#120a07','#1d110b','#0a0604','#160d08'];const n=isV(W,H)?5:7;const pts=[];const r=rng(5);
+  for(let i=0;i<n;i++){const x=W*(.12+.76*i/(n-1)),h=H*(.16+r()*.1)*(i%3===1?.75:1);const f=figure(c,{x,y:g+H*.01,h,col:tones[i%tones.length],arms:'hand'});pts.push(f)}
+  c.save();c.globalCompositeOperation='lighter';for(let i=0;i<n-1;i++){const a=pts[i],b=pts[i+1],k=clamp((Math.sin(t*.5-i*.6)+1)/2);c.strokeStyle=hexA(PAL.goldHi,.15+.45*k);c.lineWidth=Math.max(1.5,s/300);c.beginPath();c.moveTo(a.cx,a.cy);c.quadraticCurveTo((a.cx+b.cx)/2,Math.min(a.cy,b.cy)-s*.08,b.cx,b.cy);c.stroke()}pts.forEach(f=>glow(c,f.cx,f.cy,f.u*1.4,PAL.gold,.45));c.restore();
+  // chain: dark links turning gold after the break
+  const cy=H*.93,lw=s*.05;for(let i=0;i<12;i++){const x=W*.08+i*lw*1.25;if(i===5)continue;const gold=i>5;c.save();c.strokeStyle=gold?hexA(PAL.goldHi,.7):'rgba(80,40,30,.9)';c.lineWidth=Math.max(2,s/180);c.beginPath();c.ellipse(x,cy,lw*.55,lw*.3,i%2?0:0,0,7);c.stroke();c.restore();if(gold)glow(c,x,cy,lw*.6,PAL.gold,.2)}
+  glow(c,W*.08+5*lw*1.25,cy,lw*(1+.2*Math.sin(t*2)),PAL.goldHi,.6)}
+// 9. Preparing for eternity: a path into dawn, the light at the heart growing brighter
+function sceneDawn(c,W,H,t){sky(c,W,H,[[0,'#0d1426'],[.45,'#3c4b6e'],[.62,'#e3a46a'],[.72,'#f6d7a0'],[1,'#2a2a2e']]);const s=Math.min(W,H),hz=H*.64;
+  glow(c,W*.5,hz,s*(.8+.05*Math.sin(t*.3)),'#FFE3A3',.55);c.save();c.globalCompositeOperation='lighter';for(let i=0;i<16;i++){const a=-Math.PI+i*Math.PI/15;c.strokeStyle=hexA('#FFE3A3',.05);c.lineWidth=s*.03;c.beginPath();c.moveTo(W*.5,hz);c.lineTo(W*.5+Math.cos(a)*s*1.2,hz+Math.sin(a)*s*1.2);c.stroke()}c.restore();
+  c.fillStyle='#FFF1D0';c.beginPath();c.arc(W*.5,hz,s*.06,Math.PI,0);c.fill();
+  hills(c,W,hz+H*.01,H*.02,'#3a2e33',13);c.fillStyle=vgrad(c,hz,H,[[0,'#2b2328'],[1,'#0b090b']]);c.fillRect(0,hz+H*.015,W,H);
+  c.fillStyle=vgrad(c,hz,H,[[0,'rgba(255,225,170,.7)'],[1,'rgba(255,210,150,.15)']]);c.beginPath();c.moveTo(W*.49,hz+H*.02);c.lineTo(W*.51,hz+H*.02);c.bezierCurveTo(W*.56,H*.78,W*.38,H*.86,W*.66,H);c.lineTo(W*.3,H);c.bezierCurveTo(W*.2,H*.88,W*.5,H*.76,W*.49,hz+H*.02);c.fill();
+  const k=(t%14)/14;const f=figure(c,{x:W*(.47+.02*Math.sin(k*6)),y:H*.84,h:H*.17,col:'#120d0c',arms:'down'});heartLight(c,f.cx,f.cy,f.u*(.5+.25*Math.sin(t*.4)**2),t);motes(c,W,H,t,26,'#FFE3A3',41,2,.45)}
+// End card and fallback
+function sceneEnd(c,W,H,t){sceneBeams(c,W,H,t)}
+
+const ART=[[null,0,{}],[sceneSky,3,{}],[sceneBeams,2,{}],[null,0,{}],[sceneTrace,2,{}],[sceneField,1.5,{}],[sceneHeart,1.2,{}],[scenePrayer,3,{}],[sceneDiff,2,{}],[sceneDawn,4,{}],[null,0,{}],[null,0,{}]];
+const PHOTOS={0:'art/cover.jpg',3:'art/spiral.jpg',10:'art/heart.jpg',11:'art/clouds.jpg'};
+
+const NSC=ART.length;
+const PIMG={};
+Object.keys(PHOTOS).forEach(k=>{const im=new Image();im.decoding='async';im.onload=()=>{artCache.clear();try{paint(document)}catch(e){}};im.src=PHOTOS[k];PIMG[k]=im});
+function drawPhoto(ctx,im,W,H,t,live){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#2a2418';ctx.fillRect(0,0,W,H);
+  if(im.complete&&im.naturalWidth){const iw=im.naturalWidth,ih=im.naturalHeight,cs=Math.max(W/iw,H/ih),ct=Math.min(W/iw,H/ih);if(cs/ct>1.5){ctx.save();try{ctx.filter='blur(18px) brightness(.55)'}catch(e){}ctx.drawImage(im,(W-iw*cs*1.1)/2,(H-ih*cs*1.1)/2,iw*cs*1.1,ih*cs*1.1);ctx.restore();ctx.fillStyle='rgba(20,14,8,.25)';ctx.fillRect(0,0,W,H)}const z=(live?1.06+0.05*Math.sin((t||0)/7):1.02)*(cs/ct>1.5?ct*1.3/cs:1),s=cs*z,dw=im.naturalWidth*s,dh=im.naturalHeight*s,px=live?Math.sin((t||0)/11)*0.02*W:0;ctx.drawImage(im,(W-dw)/2+px,(H-dh)/2,dw,dh)}
+  ctx.restore();try{vignette(ctx,W,H,.25)}catch(e){}}
+function drawArt(ctx,i,W,H,t,live){if(PIMG[i])return drawPhoto(ctx,PIMG[i],W,H,t,live);const [fn,t0,o]=ART[i]||[];if(!fn){ctx.fillStyle='#120c06';ctx.fillRect(0,0,W,H);return};ctx.save();ctx.setTransform(1,0,0,1,0,0);fn(ctx,W,H,t??t0,live?Object.assign({},o,{static:false}):o);ctx.restore();try{vignette(ctx,W,H,.35)}catch(e){}}
+const artCache=new Map();
+function artImg(i,w,h){const k=i+':'+w+'x'+h;let c=artCache.get(k);if(c){artCache.delete(k);artCache.set(k,c);return c}
+  c=document.createElement('canvas');c.width=w;c.height=h;try{drawArt(c.getContext('2d'),i,w,h)}catch(e){console.error(e)}
+  artCache.set(k,c);if(artCache.size>10)artCache.delete(artCache.keys().next().value);return c}
+const DPR=()=>Math.min(2,window.devicePixelRatio||1);
+function paint(root){root.querySelectorAll('canvas[data-sc]').forEach(c=>{const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;const W=Math.round(w*DPR()),H=Math.round(h*DPR());c.width=W;c.height=H;c.getContext('2d').drawImage(artImg(+c.dataset.sc,W,H),0,0)})}
+const cv=i=>`<canvas data-sc="${i}" aria-hidden="true"></canvas>`;
+function setHTML(el,html){el.innerHTML=html;paint(el)}
+const palOf=ci=>ci<0?'gold':META[ci][0];
+
+/* ---------- storage ---------- */
+const KEY='tsol-booklet-v1';
+let S={pos:null,bm:[],mo:[],rf:{},fs:16.5,ed:'ill',snd:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!S.sndSet){S.snd=0;S.sndSet=1}
+if(S.pos&&S.pos.k!=='cover')S.last=S.pos;S.pos=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1900)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();try{document.execCommand('copy');toast('Copied')}catch(_){toast('Copy is not available here')}ta.remove()}}
+
+/* ---------- pagination ---------- */
+let pages=[],idx=0,PW=0,PH=0;
+const book=$('#book'),under=$('#under'),leaf=$('#leaf'),front=leaf.querySelector('.fr');
+const chHead=ci=>`<header class="ch-h"><span class="${STORY[ci].kind==='ch'?'':'bm'}">${chLabel(ci)}</span><h2>${esc(STORY[ci].t)}</h2></header>`;
+function paginate(){
+  const m=$('#measure');m.style.width=PW+'px';m.style.height=PH+'px';
+  document.documentElement.style.setProperty('--fs',S.fs+'px');
+  m.innerHTML='<div class="pg txt"><div class="flow"></div><div class="foot"><span>Chapter</span><span>1</span></div></div>';
+  const flow=m.querySelector('.flow'),fits=()=>flow.scrollHeight<=flow.clientHeight+1;
+  STORY=S.ed==='short'?SHORTS:FULL;const out=[{k:'cover',ch:-1}];
+  STORY.forEach((c,ci)=>{
+    if(S.ed!=='orig'&&STORY[ci].kind==='ch')out.push({k:'art',ch:ci});
+    let parts=[],sp=0;flow.innerHTML=chHead(ci);parts.push(chHead(ci));
+    const close=(ep)=>{let carry=null;if(parts.length>1&&/class="[^"]*\bsh\b/.test(parts[parts.length-1]))carry=parts.pop();out.push({k:'txt',ch:ci,html:parts.join(''),sp,ep});parts=carry?[carry]:[];flow.innerHTML=carry||''};
+    c.p.forEach((t,i)=>{
+      let cls=pcls(ci,i,t),words=t.split(' '),cont=false;
+      while(words.length){
+        const el=document.createElement('p');el.className=(cont?'ctd ':'')+cls;el.dataset.i=i;el.textContent=words.join(' ');flow.append(el);
+        if(fits()){parts.push(el.outerHTML);words=[];break}
+        let lo=0,hi=words.length-1;
+        while(lo<hi){const mid=(lo+hi+1)>>1;el.textContent=words.slice(0,mid).join(' ');if(fits())lo=mid;else hi=mid-1}
+        const empty=parts.length===0||(parts.length===1&&flow.children.length===2&&flow.firstElementChild.tagName==='HEADER');
+        if(lo<3||cls==='q'||cls==='lt'||cls==='v'){ if(!empty||lo<1){el.remove();close(i);sp=i;cont=cont;continue} }
+        el.textContent=words.slice(0,lo).join(' ');el.classList.add('brk');parts.push(el.outerHTML);
+        words=words.slice(lo);close(i);sp=i;cont=true;cls=cls==='first'?'':cls;
+      }
+    });
+    if(parts.length)close(c.p.length-1);
+    if(STORY[ci].n===10)out.push({k:'end',ch:ci});
+  });
+  pages=out;
+}
+function keyOf(i){const p=pages[i];return p?{ch:p.ch,p:p.k==='txt'?p.sp:-1,k:p.k}:null}
+function findPage(key){if(!key)return 0;if(key.k==='cover')return 0;if(key.k==='end')return Math.max(0,pages.findIndex(p=>p.k==='end'));
+  let i=pages.findIndex(p=>p.ch===key.ch&&p.k!=='end'&&(p.k==='txt'?(key.p>=p.sp&&key.p<=p.ep):key.p<0));
+  if(i<0)i=pages.findIndex(p=>p.ch===key.ch);return Math.max(0,i)}
+function chapterNo(i){return pages.slice(0,i+1).filter(p=>p.k!=='cover').length}
+
+/* ---------- page rendering ---------- */
+function render(i){
+  const p=pages[i];if(!p)return '';
+  const pal=palOf(p.ch),folio=`<span>${i+1}</span>`;
+  if(p.k==='cover')return `<div class="pg art cover" data-pa="gold"><div class="artbox">${cv(0)}</div><div class="cap"><h2>${BOOK}</h2>${S.ed==='short'?'<p class="by" style="margin-bottom:0">Condensed Edition</p>':''}<p class="by">Michael</p><p>${esc(SUB)}. A companion to <i>The Center of the Cross</i>.</p>${S.last?`<button class="resume" data-resume>Continue where you left off<small>${esc(S.last.ch<0?BOOK:chLabel(S.last.ch)+': '+STORY[S.last.ch].t)}</small></button>`:''}<div class="edpick"><button class="edsw" data-ed="ill" aria-pressed="${S.ed!=='short'}"><b>Full Edition</b>Explore the deeper understanding</button><button class="edsw" data-ed="short" aria-pressed="${S.ed==='short'}"><b>Condensed Edition</b>Discover the essential message</button></div><button class="helpl" data-help>New here? How to use this app</button><span class="hint">${S.last?'Or swipe to start from the beginning':'Swipe the page to begin'} <svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>`;
+  if(p.k==='art')return `<div class="pg art" data-pa="${pal}"><div class="artbox">${cv(artOf(p.ch))}</div><div class="cap"><span>${chLabel(p.ch)}</span><h2>${esc(STORY[p.ch].t)}</h2><p>${esc(META[p.ch][1])}</p></div></div>`;
+  if(p.k==='end')return `<div class="pg art" data-pa="gold"><div class="artbox">${cv(11)}</div><div class="cap"><span>The end of the beginning</span><h2>We love because he first loved us</h2><p>The evidence register, Scripture index and references follow on the next pages.</p><div class="endbtns"><button class="btn" data-act="reflect">Reflect on the chapters</button><button class="btn ghost" data-act="restart">Read again</button></div></div></div>`;
+  return `<div class="pg txt" data-pa="${pal}"><div class="flow">${p.html}</div><div class="foot"><span>${esc(STORY[p.ch].t)}</span>${folio}</div></div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-resume]');if(!b||!S.last)return;e.preventDefault();e.stopPropagation();show(findPage(S.last))},true);
+function show(i){idx=Math.max(0,Math.min(pages.length-1,i));setHTML(under,render(idx));leaf.style.visibility='hidden';after();prefetch()}
+function prefetch(){clearTimeout(prefetch.t);prefetch.t=setTimeout(()=>{const m=$('#measure');[idx+1,idx-1,idx+2].forEach(j=>{const p=pages[j];if(p&&p.k!=='txt'){setHTML(m,render(j))}})},250)}
+function after(){
+  const p=pages[idx];document.documentElement.dataset.pal=palOf(p.ch);
+  $('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
+  $('#tTitle').textContent=p.ch<0?BOOK:STORY[p.ch].t;
+  $('#tProg').style.width=(idx/(pages.length-1)*100)+'%';
+  S.pos=keyOf(idx);if(S.pos&&S.pos.k!=='cover')S.last=S.pos;save();
+  $('#bMark').setAttribute('aria-pressed',String(S.bm.some(b=>sameKey(b,S.pos))));
+  if(L.on)speakPage();
+}
+const sameKey=(a,b)=>a&&b&&a.ch===b.ch&&a.p===b.p&&a.k===b.k;
+
+/* ---------- page turning with a finger ---------- */
+let busy=false,dir=0,angle=0,raf=0;
+function setA(a){angle=a;leaf.style.transform=`rotateY(${a}deg)`;const r=Math.PI/180;book.style.setProperty('--p',(-a/180).toFixed(3));book.style.setProperty('--s',Math.abs(Math.sin(a*r)).toFixed(3));book.style.setProperty('--x',Math.max(0,PW*Math.cos(a*r))+'px')}
+function begin(d){
+  if(busy)return false;if(d>0&&idx>=pages.length-1)return false;if(d<0&&idx<=0)return false;
+  busy=true;dir=d;cancelAnimationFrame(raf);
+  if(d>0){setHTML(front,render(idx));setHTML(under,render(idx+1));setA(0)}else{setHTML(front,render(idx-1));setA(-180)}
+  leaf.style.visibility='visible';return true;
+}
+function finish(commit,cb){
+  const to=commit?(dir>0?-180:0):(dir>0?0:-180),from=angle,dur=RM?90:Math.max(160,Math.abs(to-from)/180*620),t0=performance.now();
+  if(commit)flipSound();
+  const step=t=>{let k=Math.min(1,(t-t0)/dur);k=1-Math.pow(1-k,3);setA(from+(to-from)*k);if(k<1)raf=requestAnimationFrame(step);else done()};
+  const done=()=>{leaf.style.visibility='hidden';
+    if(commit){idx+=dir;if(dir<0)setHTML(under,render(idx))}else if(dir>0)setHTML(under,render(idx));if(commit)prefetch();
+    front.innerHTML='';busy=false;dir=0;book.style.setProperty('--s',0);if(commit)after();cb&&cb(commit)};
+  raf=requestAnimationFrame(step);
+}
+function turn(d,cb){if(begin(d))finish(true,cb);else cb&&cb(false)}
+let pt=null;
+const stage=$('#stage');
+stage.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('button,a,select'))return;pt={x:e.clientX,y:e.clientY,t:e.timeStamp,drag:false,vx:0,lx:e.clientX,lt:e.timeStamp};stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{
+  if(!pt)return;const dx=e.clientX-pt.x,dy=e.clientY-pt.y;
+  if(!pt.drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){if(!begin(dx<0?1:-1)){pt=null;return}pt.drag=true;unlockAudio()}else return}
+  const dt=e.timeStamp-pt.lt;if(dt>0){pt.vx=.7*pt.vx+.3*((e.clientX-pt.lx)/dt);pt.lx=e.clientX;pt.lt=e.timeStamp}
+  const w=PW*.92;let pr=dir>0?(-dx)/w:dx/w;pr=Math.max(0,Math.min(1,pr));
+  setA(dir>0?-180*pr:-180*(1-pr));
+});
+const up=e=>{
+  if(!pt)return;const was=pt;pt=null;
+  if(was.drag){const pr=dir>0?-angle/180:1+angle/180,v=was.vx*dir*-1;finish(pr>.32&&v>-.3||v>.35);return}
+  if(e.type==='pointercancel')return;
+  const r=book.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width;
+  if(Math.abs(e.clientX-was.x)<10&&Math.abs(e.clientY-was.y)<10){unlockAudio();if(fx>.68)turn(1);else if(fx<.32)turn(-1);else document.body.classList.toggle('immerse')}
+};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+addEventListener('keydown',e=>{if(view!=='read'||e.target.closest('textarea,input,select')||!$('#oToc').hidden||!$('#oSet').hidden||!$('#oShare').hidden||!$('#oHelp').hidden)return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();turn(1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();turn(-1)}});
+book.addEventListener('click',e=>{const d=e.target.closest('[data-ed]');if(d){S.ed=d.dataset.ed;S.pos=null;save();layout(true);toast(S.ed==='short'?'Condensed Edition':'Full Edition');return}const b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='restart')show(0);else go('reflect')});
+
+/* soft paper sound */
+let AC=null;
+function unlockAudio(){if(AC||!S.snd)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+function flipSound(){if(!S.snd||!AC)return;try{const n=AC.sampleRate*.28,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++){const t=i/n;d[i]=(Math.random()*2-1)*Math.pow(1-t,2)*Math.min(1,t*12)}
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=1800;f.Q.value=.7;g.gain.value=.16;s.connect(f).connect(g).connect(AC.destination);s.start()}catch(e){}}
+
+/* ---------- sizing ---------- */
+let lastSize='';
+function layout(force){
+  const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;
+  const pad=r.width<560?10:28;let h=Math.min(r.height-pad*2,900),w=Math.min(r.width-pad*2-6,h*.72,620);
+  if(r.width<560){w=r.width-pad*2-6;h=Math.min(r.height-pad*2,w*1.9)}
+  w=Math.floor(w);h=Math.floor(h);const sz=w+'x'+h+':'+S.fs+':'+S.ed;if(sz===lastSize&&!force)return;lastSize=sz;
+  PW=w;PH=h;book.classList.toggle('narrow',w<440);book.style.width=w+'px';book.style.height=h+'px';
+  const key=S.pos;paginate();show(findPage(key));
+}
+new ResizeObserver(()=>{clearTimeout(layout.t);layout.t=setTimeout(()=>{if(view==='read'&&!busy)layout()},120)}).observe(stage);
+
+/* ---------- narration (Listen) ---------- */
+const L={on:false,paused:false,tok:0,voices:[]},SY=window.speechSynthesis;
+const ICON_PLAY='<svg class="i" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',ICON_PAUSE='<svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>';
+function loadVoices(){if(!SY)return;const bad=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|grandma|grandpa|rocko|shelley|sandy|flo\b|eddy|reed|novelty|eloquence/i;
+  const v=SY.getVoices().filter(v=>/^en/i.test(v.lang)&&!bad.test(v.name));if(!v.length)return;
+  const score=x=>{const n=x.name;let s=0;if(/natural|neural|premium|online/i.test(n))s+=10;if(/enhanced/i.test(n))s+=7;if(/^google/i.test(n))s+=5;
+    if(/ava|zoe|evan|nathan|noelle|joelle|samantha|aria|jenny|guy|andrew|emma|brian|libby|ryan|sonia|serena|daniel|arthur|martha/i.test(n))s+=2;
+    if(/en[-_]US/i.test(x.lang))s+=1.5;else if(/en[-_]GB/i.test(x.lang))s+=1;if(!x.localService)s+=.5;if(x.default)s+=.25;return s};
+  L.voices=v.sort((a,b)=>score(b)-score(a));const saved=localStorage.getItem('tsol-voice');let sel=0;if(saved){const k=L.voices.findIndex(x=>x.name===saved);if(k>=0)sel=k}
+  $('#lVoice').innerHTML=L.voices.map((x,i)=>`<option value="${i}">${esc(x.name.replace(/^(Microsoft|Google)\s+/,'').replace(/\s*Online\s*\(Natural\)/,' (Natural)').replace(/\s+-\s+English.*$/,'').slice(0,26))}</option>`).join('');$('#lVoice').value=String(sel)}
+if(SY){loadVoices();SY.addEventListener?.('voiceschanged',loadVoices)}
+function say(text,onend){if(!SY){onend&&onend();return}const u=new SpeechSynthesisUtterance(text);const v=L.voices[+$('#lVoice').value||0];if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=+$('#lRate').value||1;u.pitch=1;const t=L.tok;let done=false,wd=0;
+  const fin=()=>{if(done)return;done=true;clearTimeout(wd);if(L.cur===u)L.cur=null;if(t===L.tok)onend&&onend()};
+  u.onend=fin;u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled')&&t!==L.tok)return;fin()};L.cur=u;
+  const est=Math.max(4000,text.length*95/(u.rate||1));const watch=()=>{if(done||t!==L.tok)return;if(!SY.speaking&&!SY.pending)fin();else wd=setTimeout(watch,1500)};
+  const go=()=>{if(t!==L.tok)return;try{SY.resume()}catch(e){}SY.speak(u);wd=setTimeout(watch,est)};
+  if(Date.now()-(L.cancelAt||0)<180)setTimeout(go,180);else go()}
+function unlockSpeech(){}
+function stopSpeech(){L.tok++;if(SY&&(SY.speaking||SY.pending)){SY.cancel();L.cancelAt=Date.now()}L.cur=null;$$('.s.on').forEach(s=>s.classList.remove('on'))}
+function speakPage(){
+  stopSpeech();if(!L.on||L.paused)return;const p=pages[idx];$('#lNow').textContent=p.ch<0?BOOK:STORY[p.ch].t;
+  let parts=[];
+  if(p.k==='cover')parts=[{t:BOOK+'. '+SUB+'. By Michael.'}];
+  else if(p.k==='art')parts=[{t:`${chLabel(p.ch)}. ${STORY[p.ch].t}. ${META[p.ch][1]}`}];
+  else if(p.k==='end')parts=[{t:'We love because he first loved us.'}];
+  else{const h=under.querySelector('.ch-h h2');if(h&&!(idx>0&&pages[idx-1].k==='art'&&pages[idx-1].ch===p.ch))parts.push({t:`${chLabel(p.ch)}. ${h.textContent}.`});
+    under.querySelectorAll('.flow p').forEach(el=>{if(el.classList.contains('ev')&&!el.classList.contains('ctd'))parts.push({t:getComputedStyle(el).getPropertyValue('--evl').replace(/"/g,'')+'.'});const ss=el.textContent.match(/[^.!?]+[.!?]+[”"’)]*\s*|[^.!?]+$/g)||[el.textContent];el.innerHTML=ss.map(s=>`<span class="s">${esc(s)}</span>`).join('');el.querySelectorAll('.s').forEach(s=>parts.push({t:s.textContent,el:s}))})}
+  let k=0;const next=()=>{$$('.s.on').forEach(s=>s.classList.remove('on'));if(!L.on||L.paused)return;
+    if(k>=parts.length){if(idx<pages.length-1)setTimeout(()=>{if(L.on&&!L.paused&&!busy)turn(1)},350);else setListen(false);return}
+    const it=parts[k++];if(it.el)it.el.classList.add('on');say(it.t,next)};
+  next();
+}
+function setListen(on){L.on=on;L.paused=false;$('#lbar').hidden=!on;$('#lPlay').innerHTML=ICON_PAUSE;$('#lPlay').setAttribute('aria-label','Pause narration');if(on){if(!SY){toast('Narration is not supported in this browser');L.on=false;$('#lbar').hidden=true;return}speakPage()}else stopSpeech()}
+$('#lPlay').onclick=()=>{unlockSpeech();L.paused=!L.paused;$('#lPlay').innerHTML=L.paused?ICON_PLAY:ICON_PAUSE;$('#lPlay').setAttribute('aria-label',L.paused?'Resume narration':'Pause narration');if(L.paused)stopSpeech();else speakPage()};
+$('#lClose').onclick=()=>setListen(false);
+$('#lRate').onchange=$('#lVoice').onchange=()=>{const v=L.voices[+$('#lVoice').value||0];if(v)try{localStorage.setItem('tsol-voice',v.name)}catch(e){}if(L.on&&!L.paused)speakPage()};
+
+/* ---------- Watch: animated chapters ---------- */
+const W={i:0,play:true,narr:false,t:0,flip:0};
+$('#wDots').innerHTML=ART.map((_,i)=>`<button data-i="${i}" aria-label="${i===0?'Opening':i===11?'Closing':'Chapter '+i}"><i></i></button>`).join('');
+function wShow(i){
+  W.i=(i+NSC)%NSC;clearTimeout(W.t);stopSpeech();
+  const ls=$$('#screen .layer'),nx=ls[W.flip^=1],old=ls[W.flip^1];
+  const ch=W.i>=1&&W.i<=10?W.i:-1,t=ch>0?STORY[ch].t:(W.i?'We love because he first loved us':BOOK),c=ch>0?META[ch][1]:(W.i?'1 John 4:19 (NIV)':SUB);
+  nx.innerHTML=`<div class="cam k${W.i%3}"><canvas></canvas></div><div class="wcap"><span>${ch>0?'Chapter '+ch:(W.i?'Closing':'An illustrated companion')}</span><h3>${esc(t)}</h3><p>${esc(c)}</p></div>`;
+  wLive(nx.querySelector('canvas'),W.i);requestAnimationFrame(()=>{nx.classList.add('on');old.classList.remove('on')});
+  $$('#wDots button').forEach((b,k)=>b.setAttribute('aria-current',String(k===W.i)));
+  if(!W.play)return;
+  const adv=()=>{if(W.play&&view==='watch')W.t=setTimeout(()=>wShow(W.i+1),W.narr?1600:0)};
+  if(W.narr){const cap=nx.querySelector('.wcap p'),parts=[(ch>0?`Chapter ${ch}. ${t}.`:t+'. '+c)];
+    if(ch>0)STORY[ch].p.filter((_,j)=>STORY[ch].c[j]!=='sh').forEach(par=>(par.match(/[^.!?]+[.!?]+[\u201d"\u2019)]*\s*|[^.!?]+$/g)||[par]).forEach(s=>{s=s.trim();if(s)parts.push(s)}));
+    let k=0;const tok=L.tok;const nextW=()=>{if(!W.play||view!=='watch'||tok!==L.tok)return;if(k>=parts.length){adv();return}const s=parts[k++];if(k>1&&cap){cap.textContent=s;cap.classList.add('sub')}say(s,nextW)};
+    nextW()}else W.t=setTimeout(()=>wShow(W.i+1),9500);
+}
+let wRaf=0;
+function wLive(c,i){cancelAnimationFrame(wRaf);const sz=()=>{const r=c.parentElement.getBoundingClientRect(),k=Math.min(1.5,window.devicePixelRatio||1);c.width=Math.round(r.width*k);c.height=Math.round(r.height*k)};sz();
+  const ctx=c.getContext('2d'),t0=performance.now();let last=0;
+  const frame=now=>{if(view!=='watch'||!c.isConnected)return;if(now-last>=33){last=now;try{drawArt(ctx,i,c.width,c.height,RM?(ART[i][1]||0):(now-t0)/1000,!RM)}catch(e){console.error(e);return}}if(!RM&&W.play)wRaf=requestAnimationFrame(frame)};
+  wRaf=requestAnimationFrame(frame)}
+function wSetPlay(p){W.play=p;$('#wPlay').innerHTML=p?ICON_PAUSE:ICON_PLAY;$('#wPlay').setAttribute('aria-label',p?'Pause':'Play');if(!p){clearTimeout(W.t);stopSpeech()}else wShow(W.i)}
+$('#wPlay').onclick=()=>{unlockSpeech();wSetPlay(!W.play)};$('#wPrev').onclick=()=>wShow(W.i-1);$('#wNext').onclick=()=>wShow(W.i+1);
+$('#wDots').onclick=e=>{const b=e.target.closest('button');if(b)wShow(+b.dataset.i)};
+$('#wNarr').onclick=()=>{W.narr=!W.narr;if(W.narr)unlockSpeech();$('#wNarr').setAttribute('aria-pressed',String(W.narr));if(W.narr&&!SY){toast('Narration is not supported in this browser');W.narr=false;$('#wNarr').setAttribute('aria-pressed','false')}wShow(W.i)};
+
+/* ---------- Reflect ---------- */
+const RF=[["Why Are We Here?", ["What answer have you lived by so far to the question of why you are here?", "What doorway did you come through: what family, place and circumstances shaped you at the start?"]], ["The Two Greatest Commandments", ["Which beam of the cross is stronger in your life right now: love rising to God, or love reaching out to others?", "Is there anyone you are trying to love in order to earn something, rather than because you have been loved first?"]], ["The Creator and His Design", ["Where have you seen the Creator's design most clearly: in nature, in a person, in your own body?", "What in your life is still growing, even though you once thought it was finished?"]], ["Teachings Before Discovery", ["Which teaching of Yeshua feels most impossible to you, and why?", "Is there a resentment or worry you have been carrying that your body may be paying for?"]], ["The Electrical Human", ["How does it change the way you see yourself to know you are dust and breath, and that the dust is electric?", "Where do you need to be careful not to claim more than the evidence shows, in this booklet or in your own beliefs?"]], ["The Heart as a Transmuter", ["What has your heart been receiving lately, and what has it been sending out?", "Think of someone you love. How do you affect each other without saying a word?"]], ["The Unseen Power of Prayer", ["How has prayer changed you, even when it did not change your circumstances?", "Who could you pray for this week, knowing that it will change how you love them?"]], ["The Purpose of Our Differences", ["Who is the person most different from you whom you are being asked to love?", "Where could a cycle of hostility in your life break with you?"]], ["Preparing for Eternity", ["If love is the part of you that lasts, what are you building today that will last?", "Which ordinary relationship in your life is actually your purpose in disguise?"]], ["The Center of the Cross", ["Which extreme pulls you hardest away from the center?", "What would it look like for you to stand at the center of the cross this week?"]]];
+const RQ1=RF.flatMap(x=>x[1]),RQ2=[];
+const qHTML=(list,pre)=>list.map((q,i)=>{const id=pre+i,v=S.rf[id]||'';return `<div class="qc"><label for="q-${id}">${esc(q)}</label><textarea id="q-${id}" data-id="${id}" placeholder="Write freely. Only you will see this.">${esc(v)}</textarea><div class="meta"><span data-m="${id}">${v?wc(v):'Not started'}</span><span>Saved on this device</span></div></div>`}).join('');
+const wc=v=>{const n=v.trim().split(/\s+/).filter(Boolean).length;return n+(n===1?' word':' words')};
+function renderReflect(){let k=0;$('#rq1').innerHTML=RF.map(([t,qs],ci)=>`<p class="rgrp">Chapter ${ci+1}<b>${esc(t)}</b></p>`+qs.map(q=>{const id='r'+(k++),v=S.rf[id]||'';return `<div class="qc"><label for="q-${id}">${esc(q)}</label><textarea id="q-${id}" data-id="${id}" placeholder="Write freely. Only you will see this.">${esc(v)}</textarea><div class="meta"><span data-m="${id}">${v?wc(v):'Not started'}</span><span>Saved on this device</span></div></div>`}).join('')).join('');setHTML($('#rThumb'),cv(6))}
+$('#v-reflect').addEventListener('input',e=>{const ta=e.target.closest('textarea');if(!ta)return;S.rf[ta.dataset.id]=ta.value;save();$(`[data-m="${ta.dataset.id}"]`).textContent=ta.value?wc(ta.value):'Not started'});
+$('#rCopy').onclick=()=>{const all=[...RQ1.map((q,i)=>[q,S.rf['r'+i]]),...RQ2.map((q,i)=>[q,S.rf['d'+i]])].filter(x=>x[1]&&x[1].trim());if(!all.length){toast('Nothing written yet');return}copy('My reflections on The Science of Love\n\n'+all.map(([q,a])=>q+'\n'+a.trim()).join('\n\n'))};
+$('#rClear').onclick=()=>ask('Clear all reflections?','This erases everything you have written here on this device.',()=>{S.rf={};save();renderReflect();toast('Reflections cleared')});
+function ask(t,p,fn){$('#askT').textContent=t;$('#askP').textContent=p;$('#askY').onclick=()=>{closeOv();fn()};openOv('#oAsk')}
+
+/* ---------- Saved ---------- */
+function snippet(key){const i=findPage(key),p=pages[i];if(!p||p.k!=='txt')return p&&p.ch>=0?META[p.ch][1]:COVER_CAP;const d=document.createElement('div');d.innerHTML=p.html;d.querySelector('header')?.remove();return d.textContent.trim().slice(0,140)+'…'}
+function renderSaved(){
+  const i=findPage(S.last||S.pos),p=pages[i]||pages[0];
+  $('#sCont').innerHTML=`<div class="cont" data-pa="${palOf(p.ch)}"><div class="thumb">${cv(artOf(p.ch))}</div><div><b>${esc(p.ch<0?BOOK:STORY[p.ch].t)}</b><small>Page ${i+1} of ${pages.length} · ${Math.round(i/(pages.length-1)*100)}% read</small></div><button class="btn" data-goto="${i}">Continue</button></div>`;paint($('#sCont'));
+  $('#sMarks').innerHTML=S.bm.length?S.bm.map((b,k)=>`<li><a class="go" href="#read" data-key="${k}"><span class="sub">${esc(b.ch<0?'Cover':STORY[b.ch].t)}</span>${esc(snippet(b))}</a><div class="acts"><button data-delbm="${k}" aria-label="Remove bookmark"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></li>`).join(''):'<li class="empty" style="display:block">No bookmarks yet. Tap the ribbon at the top while reading to mark a page.</li>';
+  $('#sMoments').innerHTML=S.mo.length?S.mo.map((m,k)=>`<li><div><blockquote>“${esc(m.t)}”</blockquote><span class="sub">${esc(STORY[m.ch].t)}</span></div><div class="acts"><button data-copym="${k}" aria-label="Copy passage"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg></button><button data-delm="${k}" aria-label="Remove moment"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></li>`).join(''):'<li class="empty" style="display:block">No moments saved yet. Use Share at the top of any page to keep a passage here.</li>';
+}
+$('#v-saved').addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.goto){go('read');show(+t.dataset.goto)}
+  else if(t.dataset.key){e.preventDefault();go('read');show(findPage(S.bm[+t.dataset.key]))}
+  else if(t.dataset.delbm){S.bm.splice(+t.dataset.delbm,1);save();renderSaved()}
+  else if(t.dataset.delm){S.mo.splice(+t.dataset.delm,1);save();renderSaved()}
+  else if(t.dataset.copym){const m=S.mo[+t.dataset.copym];copy(`“${m.t}”\n— Michael, The Science of Love, “${STORY[m.ch].t}”`)}});
+$('#bMark').onclick=()=>{const k=keyOf(idx),j=S.bm.findIndex(b=>sameKey(b,k));if(j>=0){S.bm.splice(j,1);toast('Bookmark removed')}else{S.bm.unshift(k);toast('Page bookmarked')}save();$('#bMark').setAttribute('aria-pressed',String(j<0))};
+
+/* ---------- Share ---------- */
+let shSel=null;
+function openShare(){
+  const p=pages[idx];let opts=[];
+  if(p.k==='txt'){const d=document.createElement('div');d.innerHTML=p.html;const C=STORY[p.ch].c,P=STORY[p.ch].p;opts=[...new Set([...d.querySelectorAll('p')].map(x=>+x.dataset.i))].filter(i=>C[i]!=='sh'&&C[i]!=='cite').map(i=>C[i]==='v'&&C[i+1]==='cite'?P[i]+' '+P[i+1]:P[i]).filter(t=>t.split(' ').length>4)}
+  const ci=p.ch<0?10:p.ch;if(!opts.length)opts=[META[ci][1]];
+  shSel={ch:ci,t:opts[0]};
+  $('#shPick').innerHTML=opts.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${esc(t.length>220?t.slice(0,217)+'…':t)}</button>`).join('');
+  $('#shPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#shPick button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));shSel.t=opts[+b.dataset.i];drawCard()};
+  openOv('#oShare');drawCard();
+}
+async function drawCard(){
+  const {ch,t}=shSel,pal=META[ch][0],cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
+  const deep={gold:'#2b1c08',blue:'#0b1522',green:'#16251a',amber:'#2a140b'}[pal];
+  x.fillStyle=deep;x.fillRect(0,0,1080,1350);
+  try{drawArt(x,artOf(ch),1080,1350)}catch(e){}
+  const g=x.createLinearGradient(0,380,0,1350);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.42,deep+'e6');g.addColorStop(1,deep);x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  try{await document.fonts.load('italic 600 60px "Cormorant Garamond"');await document.fonts.load('700 30px Lato')}catch(e){}
+  const txt=t.length>320?t.slice(0,317)+'…':t;let fs=70,lines;
+  const wrap=s=>{x.font=`italic 600 ${s}px "Cormorant Garamond", Georgia, serif`;const out=[];let ln='';for(const w of ('“'+txt+'”').split(' ')){const tt=ln?ln+' '+w:w;if(x.measureText(tt).width>900&&ln){out.push(ln);ln=w}else ln=tt}out.push(ln);return out};
+  do{lines=wrap(fs);fs-=4}while(lines.length*fs*1.22>600&&fs>34);fs+=4;
+  x.fillStyle='#fbf6ec';x.textBaseline='alphabetic';const lh=fs*1.2,y0=1180-lines.length*lh;
+  lines.forEach((l,i)=>x.fillText(l,90,y0+i*lh));
+  x.font='600 30px Lato, system-ui, sans-serif';x.fillStyle={gold:'#f2c35e',blue:'#a6c9ee',green:'#b8dc9c',amber:'#f7b282'}[pal];x.fillText(STORY[ch].t,90,y0-lh-6);
+  x.fillStyle='rgba(251,246,236,.75)';x.font='500 28px Lato, system-ui, sans-serif';x.fillText('The Science of Love · Michael',90,1268);
+  try{$('#card').src=cv.toDataURL('image/png')}catch(e){$('#card').removeAttribute('src')}
+}
+$('#shCopy').onclick=()=>copy(`“${shSel.t}”\n— Michael, The Science of Love, “${STORY[shSel.ch].t}”`);
+$('#shSave').onclick=()=>{if(!S.mo.some(m=>m.t===shSel.t))S.mo.unshift({ch:shSel.ch,t:shSel.t,ts:Date.now()});save();toast('Saved to your moments')};
+$('#bShare').onclick=openShare;
+const openHelp=()=>{closeOv();openOv('#oHelp')};$('#bHelp').onclick=openHelp;document.addEventListener('click',ev=>{if(ev.target.closest('[data-help]')){ev.preventDefault();ev.stopPropagation();openHelp()}},true);
+
+/* ---------- sheets, contents, settings ---------- */
+function openOv(s){$(s).hidden=false;$(s).querySelector('button')?.focus()}
+function closeOv(){$$('.ov').forEach(o=>o.hidden=true)}
+$$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))closeOv()}));
+addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+$('#bToc').onclick=()=>{
+  const cur=pages[idx].ch;
+  $('#tocList').innerHTML=`<button data-p="0" data-pa="gold" aria-current="${cur<0}"><i></i><b>Cover</b><small>1</small></button>`+STORY.map((c,ci)=>{const i=pages.findIndex(p=>p.ch===ci&&p.k!=='cover');return `<button data-p="${i}" data-pa="${META[ci][0]}" aria-current="${cur===ci}"><i></i><b>${c.n?c.n+'. ':''}${esc(c.t)}</b><small>${i+1}</small></button>`}).join('');
+  openOv('#oToc')};
+$('#tocList').onclick=e=>{const b=e.target.closest('button');if(!b)return;closeOv();go('read');show(+b.dataset.p)};
+function syncSeg(){[['#sEd',S.ed],['#sFs',String(S.fs)],['#sSnd',String(S.snd)]].forEach(([s,v])=>$$(s+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v))))}
+$('#bSet').onclick=()=>{syncSeg();openOv('#oSet')};
+$('#sEd').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ed=b.dataset.v;save();syncSeg();layout(true)};
+$('#sFs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.fs=+b.dataset.v;save();syncSeg();layout(true)};
+$('#sSnd').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.snd=+b.dataset.v;S.sndSet=1;save();syncSeg();if(S.snd)unlockAudio()};
+
+/* ---------- views & tabs ---------- */
+let view='read';
+const VIEWS=['read','watch','reflect','saved'];
+function go(v,fromHash){
+  if(v==='listen'){unlockSpeech();go('read');unlockAudio();setListen(true);return}
+  if(!VIEWS.includes(v))v='read';
+  if(view==='watch'&&v!=='watch'){clearTimeout(W.t);stopSpeech()}
+  if(v!=='read'&&L.on)setListen(false);
+  view=v;VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);
+  $$('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v?'page':'false'));
+  document.body.classList.remove('immerse');
+  document.body.classList.toggle('notop',v!=='read');
+  if(v==='read'){requestAnimationFrame(()=>layout())}
+  if(v==='watch'){document.documentElement.dataset.pal='blue';wSetPlay(true)}
+  if(v==='reflect'){document.documentElement.dataset.pal='green';renderReflect()}
+  if(v==='saved'){document.documentElement.dataset.pal='gold';renderSaved()}
+  if(!fromHash&&location.hash!=='#'+v){try{history.replaceState(null,'','#'+v)}catch(e){}}
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.go)};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==view)go(h,true)});
+
+/* ---------- boot ---------- */
+window.__t={get pages(){return pages},show,go,get idx(){return idx}};
+go(VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'read',true);
+layout(true);
+document.fonts&&document.fonts.ready.then(()=>layout(true));
+if('serviceWorker' in navigator&&window.top===window&&/^https?:/.test(location.protocol)&&document.querySelector('link[rel=manifest][href$=".webmanifest"]')){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}})};
+}
+</script>
+</body>
+</html>
