@@ -1,4 +1,4 @@
-const C='tsol-v1';const A=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./art/cover.jpg','./art/spiral.jpg','./art/heart.jpg','./art/clouds.jpg'];
+const C='tsol-v2';const A=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./art/cover.jpg','./art/spiral.jpg','./art/heart.jpg','./art/clouds.jpg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>{const old=k.filter(x=>x!==C);return Promise.all(old.map(x=>caches.delete(x))).then(()=>self.clients.claim()).then(()=>old.length?self.clients.matchAll({type:'window'}).then(cs=>Promise.all(cs.map(c=>c.navigate(c.url).catch(()=>{})))):0)})));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;

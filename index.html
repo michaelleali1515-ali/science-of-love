@@ -8,7 +8,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Science of Love">
-<meta name="description" content="The Science of Love by Michael: an illustrated companion to The Center of the Cross. Read, listen, watch, reflect and share.">
+<meta name="description" content="Understanding why we are here through the teachings of Yeshua. Exploring the two greatest commandments, the heart as a receiver and transmitter, the unseen power of prayer, and how learning to love prepares us for eternity.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Science of Love">
+<meta property="og:description" content="Understanding why we are here through the teachings of Yeshua. Exploring the two greatest commandments, the heart as a receiver and transmitter, the unseen power of prayer, and how learning to love prepares us for eternity.">
+<meta property="og:url" content="https://michaelleali1515-ali.github.io/science-of-love/">
+<meta property="og:image" content="https://michaelleali1515-ali.github.io/science-of-love/art/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Science of Love">
+<meta name="twitter:description" content="Understanding why we are here through the teachings of Yeshua. Exploring the two greatest commandments, the heart as a receiver and transmitter, the unseen power of prayer, and how learning to love prepares us for eternity.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -224,7 +232,7 @@ body.notop #v-watch{padding-top:env(safe-area-inset-top)}
 .rgrp{font:600 13px var(--ui);color:var(--pa);margin:22px 0 8px}
 .rgrp b{display:block;font:600 22px/1.15 var(--serif);color:var(--ink);margin-top:2px}
 .cover .edpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 2px}.cover .edsw{text-align:left;padding:8px 10px;min-height:44px;border-radius:10px;border:1.5px solid color-mix(in srgb,#a8761a 45%,transparent);color:var(--mute);background:transparent;font:500 11.5px/1.3 Lato,system-ui,sans-serif;cursor:pointer}.cover .edsw b{display:block;font:700 13px/1.2 Lato,system-ui,sans-serif;color:var(--ink)}.cover .edsw[aria-pressed=true]{border-color:#a8761a;background:color-mix(in srgb,#a8761a 12%,transparent)}.cover .edsw[aria-pressed=true] b{color:#8a5a10}
-.help .lead{color:var(--mute);margin:0 0 6px}.help h4{font:600 19px/1.2 var(--serif);margin:18px 0 6px;color:var(--pa)}.help p,.help li{font-size:15px;line-height:1.5}.help p{margin:0 0 8px}.help ul,.help ol{margin:0 0 8px;padding-left:20px}.help li{margin:0 0 5px}.cover .helpl{display:block;margin:6px 0 0;padding:0;border:0;background:none;color:#8a5a10;font:600 13px Lato,system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:32px}
+.cover .cap p.tag{font:italic 500 1.12em/1.3 var(--serif);color:var(--ink);margin:0 0 .35em}.help .lead{color:var(--mute);margin:0 0 6px}.help h4{font:600 19px/1.2 var(--serif);margin:18px 0 6px;color:var(--pa)}.help p,.help li{font-size:15px;line-height:1.5}.help p{margin:0 0 8px}.help ul,.help ol{margin:0 0 8px;padding-left:20px}.help li{margin:0 0 5px}.cover .helpl{display:block;margin:6px 0 0;padding:0;border:0;background:none;color:#8a5a10;font:600 13px Lato,system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:32px}
 </style>
 </head>
 <body>
@@ -366,6 +374,7 @@ let STORY = FULL;
 const META = [["gold", "A word about how this booklet is written."], ["blue", "Every person enters this world through a moment that will never happen again."], ["gold", "All the Law and the Prophets hang on these two commandments."], ["gold", "Through him all things were made."], ["amber", "He taught what instruments would measure two thousand years later."], ["blue", "Every heartbeat is an electrical event."], ["gold", "The heart receives, transforms and gives."], ["blue", "The prayer of a righteous person is powerful and effective."], ["amber", "Our differences are the training ground of love."], ["green", "Love never fails."], ["gold", "Where every direction of love meets."], ["green", "How strong is each claim in this booklet?"], ["green", "Every passage quoted, in the New International Version."], ["green", "The research behind each chapter."]];
 const BOOK='The Science of Love',SUB='Understanding Why We Are Here Through the Teachings of Yeshua';
 const COVER_CAP = 'A companion to The Center of the Cross. '+SUB+'.';
+const DESC='Exploring the two greatest commandments, the heart as a receiver and transmitter, the unseen power of prayer, and how learning to love prepares us for eternity.';
 function pcls(ci,i,t){return STORY[ci].c[i]||''}
 const artOf=ci=>ci<0?0:(STORY[ci].kind==='ch'?STORY[ci].n:(STORY[ci].kind==='front'?0:11));
 const chLabel=ci=>STORY[ci].kind==='ch'?'Chapter '+STORY[ci].n:(STORY[ci].kind==='front'?'Welcome':'Reference');
@@ -560,7 +569,7 @@ function chapterNo(i){return pages.slice(0,i+1).filter(p=>p.k!=='cover').length}
 function render(i){
   const p=pages[i];if(!p)return '';
   const pal=palOf(p.ch),folio=`<span>${i+1}</span>`;
-  if(p.k==='cover')return `<div class="pg art cover" data-pa="gold"><div class="artbox">${cv(0)}</div><div class="cap"><h2>${BOOK}</h2>${S.ed==='short'?'<p class="by" style="margin-bottom:0">Condensed Edition</p>':''}<p class="by">Michael</p><p>${esc(SUB)}. A companion to <i>The Center of the Cross</i>.</p>${S.last?`<button class="resume" data-resume>Continue where you left off<small>${esc(S.last.ch<0?BOOK:chLabel(S.last.ch)+': '+STORY[S.last.ch].t)}</small></button>`:''}<div class="edpick"><button class="edsw" data-ed="ill" aria-pressed="${S.ed!=='short'}"><b>Full Edition</b>Explore the deeper understanding</button><button class="edsw" data-ed="short" aria-pressed="${S.ed==='short'}"><b>Condensed Edition</b>Discover the essential message</button></div><button class="helpl" data-help>New here? How to use this app</button><span class="hint">${S.last?'Or swipe to start from the beginning':'Swipe the page to begin'} <svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>`;
+  if(p.k==='cover')return `<div class="pg art cover" data-pa="gold"><div class="artbox">${cv(0)}</div><div class="cap"><h2>${BOOK}</h2>${S.ed==='short'?'<p class="by" style="margin-bottom:0">Condensed Edition</p>':''}<p class="by">Michael</p><p class="tag">Understanding why we are here through the teachings of Yeshua.</p><p>${esc(DESC)}</p>${S.last?`<button class="resume" data-resume>Continue where you left off<small>${esc(S.last.ch<0?BOOK:chLabel(S.last.ch)+': '+STORY[S.last.ch].t)}</small></button>`:''}<div class="edpick"><button class="edsw" data-ed="ill" aria-pressed="${S.ed!=='short'}"><b>Full Edition</b>Explore the deeper understanding</button><button class="edsw" data-ed="short" aria-pressed="${S.ed==='short'}"><b>Condensed Edition</b>Discover the essential message</button></div><button class="helpl" data-help>New here? How to use this app</button><span class="hint">${S.last?'Or swipe to start from the beginning':'Swipe the page to begin'} <svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>`;
   if(p.k==='art')return `<div class="pg art" data-pa="${pal}"><div class="artbox">${cv(artOf(p.ch))}</div><div class="cap"><span>${chLabel(p.ch)}</span><h2>${esc(STORY[p.ch].t)}</h2><p>${esc(META[p.ch][1])}</p></div></div>`;
   if(p.k==='end')return `<div class="pg art" data-pa="gold"><div class="artbox">${cv(11)}</div><div class="cap"><span>The end of the beginning</span><h2>We love because he first loved us</h2><p>The evidence register, Scripture index and references follow on the next pages.</p><div class="endbtns"><button class="btn" data-act="reflect">Reflect on the chapters</button><button class="btn ghost" data-act="restart">Read again</button></div></div></div>`;
   return `<div class="pg txt" data-pa="${pal}"><div class="flow">${p.html}</div><div class="foot"><span>${esc(STORY[p.ch].t)}</span>${folio}</div></div>`;
